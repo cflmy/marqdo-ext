@@ -48,11 +48,11 @@
     {
       "id": "ai",
       "path": "ai",
-      "projected_tree_digest": "sha256:c9be5579b536f077cc9a0deef91ce8bfd7bd4ebe43d2e71c9cbc7d48686b1449",
+      "projected_tree_digest": "sha256:4590adf51a121decdd0ad024bb7156dd06ced32be1837e09e748d52423669a51",
       "repository": "marqdo-ext-ai",
       "source_sha": "b5d3803f1277bef879b7a2e88b894108e41a8e7f",
       "source_tree_digest": "sha256:fee11117e4ff83188c560b67824ea7727e71747aedb9120884bf4602cc077ec8",
-      "transform_digest": "sha256:7f18ea64d29759b52c8c6ca404925f265cad8ecee2b8b30abaa962dd07dc55b6"
+      "transform_digest": "sha256:70a92e64e8a3fd36907f5ded40fb66473f6d07964a5981a32bbb14040d3b7b9e"
     },
     {
       "id": "mcp",
@@ -165,20 +165,20 @@
     {
       "id": "web-design",
       "path": "web-design",
-      "projected_tree_digest": "sha256:32a37c5c2265cb8d0a33ec808d7883ad8295a4577f4bb8be6443448fa088b982",
+      "projected_tree_digest": "sha256:f139b77ea65505d2c9a286f08eccd06529bdc02e653d4b6f2761ddd6b456b3cf",
       "repository": "marqdo-ext-web-design",
       "source_sha": "957d6620ddc672f5c8f661b3b43ad2149eaad41a",
       "source_tree_digest": "sha256:7744a38ef4a972ae36167321c3c941f9419e7b9ec4bd5d43fad0929c8b52306b",
-      "transform_digest": "sha256:06a11b3868c41063d4058b847bff924da2febb3bbb6dd934221615de99bce116"
+      "transform_digest": "sha256:fcacadb2e949985ed7cc40294ceb85afdd834b465275dc89ba11475ff8389a23"
     },
     {
       "id": "web-preview",
       "path": "web-preview",
-      "projected_tree_digest": "sha256:05d2d629bf619c053de9eee26cb49a87e7595cb0449b57d1390247856fc93626",
+      "projected_tree_digest": "sha256:8035ae0738ec8d4653401e2f5dbed58e6b34e284be339f56af389e406a2d1e27",
       "repository": "marqdo-ext-web-preview",
       "source_sha": "37cb3c2916755a08cef34b488c21ff62c7c09160",
       "source_tree_digest": "sha256:4582afa9659dd38eb60cd0944b5f3c96c1a53147d3460285fdaf770b4624e75d",
-      "transform_digest": "sha256:c304daa2493cda280cdaf5ae3b8d954c8282c9a131d3fede438f49febb2df220"
+      "transform_digest": "sha256:958cf9c9f1aeae300607e59b500a9a2e8484d82aeea6d4680406e7b4e98e6992"
     }
   ],
   "generated": [
@@ -195,7 +195,7 @@
       "path": ".github/workflows/release.yml"
     }
   ],
-  "projected_tree_digest": "sha256:7d07f88e11efea2964f3f3f9f9eed1445094fb8624d4340326f1fdc01e7f5c4a",
+  "projected_tree_digest": "sha256:8766d468749a56bc958b819c51644281a43bb7d2bd66760201c93e547fd11ebc",
   "projection_policy_digest": "sha256:8504168219967d31872114b321fe6e44d7043d666d1fea3c9e256d8e705841e3",
   "public_repository": "marqdo-ext",
   "schema": "marqdo.public-source-map",
