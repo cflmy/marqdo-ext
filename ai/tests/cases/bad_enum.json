@@ -1,0 +1,26 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "bad_enum",
+  "kind": "fixture",
+  "scenario": "bad_enum",
+  "entry": "tests/integration/classify.mq.md",
+  "function": "主流程",
+  "args": [
+    "端点=\"127.0.0.1:${PORT}\""
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": false,
+      "code": "ai.output_invalid"
+    }
+  },
+  "request_asserts": {
+    "count": 1
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "http_401",
+  "kind": "fixture",
+  "scenario": "http_401",
+  "entry": "tests/integration/classify.mq.md",
+  "function": "主流程",
+  "args": [
+    "端点=\"127.0.0.1:${PORT}\""
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": false,
+      "code": "ai.provider_rejected",
+      "details": {
+        "retryable": false
+      }
+    }
+  },
+  "request_asserts": {
+    "count": 1
+  }
+}

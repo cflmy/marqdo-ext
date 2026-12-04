@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "endpoint": "llm.cflmy.cn:443",
+  "configured_model": "deepseek-flash",
+  "reported_model": "deepseek-flash",
+  "finish": "stop",
+  "label_validated_local": true,
+  "credential_recorded": false
+}

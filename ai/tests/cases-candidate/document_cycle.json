@@ -1,0 +1,39 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "document_cycle",
+  "kind": "fixture",
+  "scenario": "valid_yes",
+  "entry": "tests/integration/document_cycle.mq.md",
+  "function": "主流程",
+  "args": [
+    "端点=\"127.0.0.1:${PORT}\""
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": [
+      true,
+      true,
+      "root:ai-acceptance-consumer@0.0.0::tests/integration/document_cycle.mq.md#规则库/规则",
+      true,
+      true,
+      {
+        "label": "是"
+      },
+      1,
+      "规则节选中「是」出现1次，模型判断为是"
+    ]
+  },
+  "request_asserts": {
+    "count": 1,
+    "model": "fixture-model",
+    "stream_false": true,
+    "body_present": [
+      "只回答"
+    ]
+  }
+}

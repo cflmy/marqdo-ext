@@ -1,0 +1,15 @@
+project:
+  name: marqdo-ext-ai
+  version: 0.1.0
+  marqdo: ">=3.0.0-beta.1,<4.0.0"
+
+# 唯一直接依赖：HTTP 报文编解码（显式 Package，锁定精确提交）。
+# Pinned to the merged marqdo-ext-http#13 byte-budget fix (PR #14 merge
+# 8fe0bee24c92a5a71747b67fa4f9265993c110b7). The exact SHA is candidate input,
+# not a floating branch.
+# 通用数据（JSON/UTF-8）来自已发布的默认 Bundle `std:` 模块；
+# TLS/TCP 属于 CLI 通用资源能力（`resource.open`），不是本包实现。
+dependencies:
+  http:
+    git: https://github.com/cflmy/marqdo-ext/tree/main/http
+    rev: 8fe0bee24c92a5a71747b67fa4f9265993c110b7

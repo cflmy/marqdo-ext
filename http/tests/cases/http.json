@@ -1,0 +1,60 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "http",
+  "file": "http.mq.md",
+  "dep_alias": "http",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "decimal": "200",
+        "type": "int"
+      },
+      {
+        "type": "text",
+        "value": "OK"
+      },
+      {
+        "type": "text",
+        "value": "text/plain"
+      },
+      {
+        "type": "text",
+        "value": "hello world"
+      },
+      {
+        "type": "text",
+        "value": "POST /echo HTTP/1.1\r\nHost: example.test\r\nContent-Length: 2\r\n\r\nok"
+      },
+      {
+        "decimal": "200",
+        "type": "int"
+      },
+      {
+        "type": "text",
+        "value": "你好"
+      },
+      {
+        "type": "text",
+        "value": "POST / HTTP/1.1\r\n\r\nAB"
+      },
+      {
+        "type": "int",
+        "decimal": "8"
+      },
+      {
+        "type": "int",
+        "decimal": "169"
+      },
+      {
+        "type": "text",
+        "value": "POST /v1/chat HTTP/1.1\r\nHost: example.test\r\nAuthorization: Bearer x\r\nContent-Type: application/json\r\nContent-Length: 2\r\nConnection: close\r\nAccept: application/json\r\n\r\n{}"
+      }
+    ],
+    "type": "list"
+  }
+}

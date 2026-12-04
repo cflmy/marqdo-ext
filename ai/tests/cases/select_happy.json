@@ -1,0 +1,34 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "select_happy",
+  "kind": "fixture",
+  "scenario": "valid_select",
+  "entry": "tests/integration/select.mq.md",
+  "function": "主流程",
+  "args": [
+    "端点=\"127.0.0.1:${PORT}\""
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": true,
+      "value": {
+        "status": "selected",
+        "keys": [
+          "k1",
+          "k2"
+        ]
+      }
+    }
+  },
+  "request_asserts": {
+    "count": 1,
+    "model": "fixture-model",
+    "stream_false": true
+  }
+}

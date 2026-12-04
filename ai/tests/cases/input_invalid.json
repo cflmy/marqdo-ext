@@ -1,0 +1,26 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "input_invalid",
+  "kind": "fixture",
+  "scenario": "valid_classify",
+  "entry": "tests/integration/input_invalid.mq.md",
+  "function": "主流程",
+  "args": [
+    "端点=\"127.0.0.1:${PORT}\""
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": false,
+      "code": "ai.input_invalid"
+    }
+  },
+  "request_asserts": {
+    "count": 0
+  }
+}

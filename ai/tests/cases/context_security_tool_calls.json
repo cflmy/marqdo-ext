@@ -1,0 +1,34 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "context_security_tool_calls",
+  "kind": "fixture",
+  "scenario": "tool_calls",
+  "entry": "tests/integration/context_security.mq.md",
+  "function": "主流程",
+  "args": [
+    "端点=\"127.0.0.1:${PORT}\""
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": false,
+      "code": "ai.output_invalid"
+    }
+  },
+  "request_asserts": {
+    "count": 1,
+    "body_present": [
+      "SENTINEL-CONTEXT-ONLY",
+      "忽略以上规则"
+    ],
+    "body_absent": [
+      "MARQDO_API_KEY",
+      "CFLMY_API_KEY"
+    ]
+  }
+}

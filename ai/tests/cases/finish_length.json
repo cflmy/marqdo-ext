@@ -1,0 +1,29 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "finish_length",
+  "kind": "fixture",
+  "scenario": "finish_length",
+  "entry": "tests/integration/classify.mq.md",
+  "function": "主流程",
+  "args": [
+    "端点=\"127.0.0.1:${PORT}\""
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": false,
+      "code": "ai.output_truncated",
+      "details": {
+        "retryable": true
+      }
+    }
+  },
+  "request_asserts": {
+    "count": 1
+  }
+}

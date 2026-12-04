@@ -1,0 +1,62 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "loopback",
+  "kind": "loopback",
+  "file": "loopback.mq.md",
+  "dep_alias": "http",
+  "requests": 2,
+  "grants": [
+    "127.0.0.1"
+  ],
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "type": "list",
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "int",
+        "decimal": "200"
+      },
+      {
+        "type": "text",
+        "value": "第一个"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "int",
+        "decimal": "201"
+      },
+      {
+        "type": "text",
+        "value": "第二个"
+      }
+    ]
+  },
+  "request_asserts": {
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/one",
+        "body": ""
+      },
+      {
+        "method": "POST",
+        "path": "/two",
+        "body": "ok"
+      }
+    ]
+  },
+  "allow_env": [
+    "HTTP_TEST_PORT"
+  ]
+}

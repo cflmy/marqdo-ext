@@ -1,0 +1,22 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "physics_bad_basis",
+  "kind": "local",
+  "entry": "examples/quantum/physics.mq.md",
+  "function": "analyze",
+  "args": [
+    "a=0.6",
+    "b=0.8",
+    "测量基=\"其他\""
+  ],
+  "grants": [],
+  "mode": null,
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": false,
+      "code": "quantum.not_applicable"
+    }
+  }
+}

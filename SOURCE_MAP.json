@@ -1,0 +1,251 @@
+{
+  "components": [
+    {
+      "id": "math",
+      "path": "math",
+      "projected_tree_digest": "sha256:ae72f0ce1fe91c33d94ef7085d67999e702c0053a3cd1908384259d5a902e75a",
+      "repository": "marqdo-ext-math",
+      "source_sha": "f7ef25014ae805740a5778914abe8cdb10a5d5b1",
+      "source_tree_digest": "sha256:0efb74547a1abce012b5b36eda69d08afee798bce94d4b09d8325e811044cb9f",
+      "transform_digest": "sha256:4c8ea38aae7682ddc76f0a09e2fcf168f413d2a9d4694afa295ec37db0a40fbb"
+    },
+    {
+      "id": "linalg",
+      "path": "linalg",
+      "projected_tree_digest": "sha256:c7318638a72564c445ef7cc8855804f7179a5c70a79e8915d410e29116e20929",
+      "repository": "marqdo-ext-linalg",
+      "source_sha": "773ba9ef2e5dc2f62c984c1702a34a4754519b30",
+      "source_tree_digest": "sha256:028c9e7950bf297a5d4caf6f8d6ff1861760531dfb0b9b2d9c6e1c50aa80b943",
+      "transform_digest": "sha256:8327b1c6a1ab1e459533fbdcec0d04f8e61fbc2d15858535a06477446d145087"
+    },
+    {
+      "id": "quantum",
+      "path": "quantum",
+      "projected_tree_digest": "sha256:c994ffdf6fc41d78258ce32bc2472cb1a2fc5aa30f55f3d8b2958656bf90241a",
+      "repository": "marqdo-ext-quantum",
+      "source_sha": "33f4780e9e9a9d591c93bb783186f5885ffc9739",
+      "source_tree_digest": "sha256:4d710d3fefb4099edd74c329e54932be2ac3263176fde4edd6143f5c867494a6",
+      "transform_digest": "sha256:3f3f0b288841bb0279eb0fe48a374d23edee141b0a265dcaf91d275a1e2d6e52"
+    },
+    {
+      "id": "http",
+      "path": "http",
+      "projected_tree_digest": "sha256:53b063d53f00969a84a7ca791fcb5c10b91e7ed888aee604c46337d298ff88ab",
+      "repository": "marqdo-ext-http",
+      "source_sha": "8f8ad5c605888b1aea32996a4c0d2724c06a277b",
+      "source_tree_digest": "sha256:ca3e0c3968c1474babd869ec2ed009e5658adf0088a035e3b02bc2224ed87124",
+      "transform_digest": "sha256:ee6207c990aba8fa5abcbec6537ad67c9dc0a23869b84dc2adb44fc2f2ef7bcd"
+    },
+    {
+      "id": "websocket",
+      "path": "websocket",
+      "projected_tree_digest": "sha256:f3e7c1783f97396d818d6d7cc1815b4f0cd5c6952635b9af581927c85354a594",
+      "repository": "marqdo-ext-websocket",
+      "source_sha": "e79f2e78fa24257202daccd68f6135528c39a417",
+      "source_tree_digest": "sha256:cf33444f2fcae2ebce6029d333b6c091ba9cca9194ba3144c7c68a7e1952f4d4",
+      "transform_digest": "sha256:153a19c78b2c8ec63d99e1284988ec5dcc857acf9a139e731f6586ee15e7ff68"
+    },
+    {
+      "id": "ai",
+      "path": "ai",
+      "projected_tree_digest": "sha256:c9be5579b536f077cc9a0deef91ce8bfd7bd4ebe43d2e71c9cbc7d48686b1449",
+      "repository": "marqdo-ext-ai",
+      "source_sha": "b5d3803f1277bef879b7a2e88b894108e41a8e7f",
+      "source_tree_digest": "sha256:fee11117e4ff83188c560b67824ea7727e71747aedb9120884bf4602cc077ec8",
+      "transform_digest": "sha256:7f18ea64d29759b52c8c6ca404925f265cad8ecee2b8b30abaa962dd07dc55b6"
+    },
+    {
+      "id": "mcp",
+      "path": "mcp",
+      "projected_tree_digest": "sha256:fb096f024700e85eb55cff21be3fe6a7530da102111b99a7e8e33d78d576c32c",
+      "repository": "marqdo-ext-mcp",
+      "source_sha": "df477bceecf6807295087bab8413b20ffa991526",
+      "source_tree_digest": "sha256:5f0a7d1e23408dc669e19cf07946bc1c7bb742f53508e94879ce7e4096d80bcb",
+      "transform_digest": "sha256:a44a5325da13adc844cde69292b6e2e4e7036d63762f7983c174929f9edbcb68"
+    },
+    {
+      "id": "crypto",
+      "path": "crypto",
+      "projected_tree_digest": "sha256:f4f82dd623fb3b36c4569ae0f7523b10ea088efd11b52e62ba35151b043aa29f",
+      "repository": "marqdo-ext-crypto",
+      "source_sha": "21529b8b25cffc50054897127675b68ded8da6e7",
+      "source_tree_digest": "sha256:782ab776653e090ee32a1c6e1d7a18a60872a34b2e06a5ce597c0c5a7a7942f5",
+      "transform_digest": "sha256:6b0144e8f1a5c7527af3dc8d8aa2c20ba5a60d660095e3648eca5ebd5ae29648"
+    },
+    {
+      "id": "database",
+      "path": "database",
+      "projected_tree_digest": "sha256:b04619044d1186e0e5c3a5c7fe491902a1cba1b636724c7377c4b5d20fbef450",
+      "repository": "marqdo-ext-database",
+      "source_sha": "e86a397c8ebcd8c16049977f55fd320228eaddd8",
+      "source_tree_digest": "sha256:2358a4beba3cd831f2fc0f8fd24949580a99eae7f195ed637b55d55d852ed30a",
+      "transform_digest": "sha256:fb6043287976113278665d5f2bc809accbc336bb83d86d24b7564c72fcb9a819"
+    },
+    {
+      "id": "storage",
+      "path": "storage",
+      "projected_tree_digest": "sha256:a3c5057108cac70bac19a582592582ac6c4092c7b3c1b73ab635c2340700a3c4",
+      "repository": "marqdo-ext-storage",
+      "source_sha": "6a798f099eaa9e826016bd1555d4e354113531f9",
+      "source_tree_digest": "sha256:00c5630cf09105aab9008084dcb2650950336bdf8a866de7372d659507313492",
+      "transform_digest": "sha256:30c7c16afda7df1e543733b88d54a63bef97f7b8ae8e11d7c1ed11f5131c42aa"
+    },
+    {
+      "id": "cache",
+      "path": "cache",
+      "projected_tree_digest": "sha256:3071e659bf27ca41d556496af008263c79b4dd592254bf799c81c4d0c0ab60a0",
+      "repository": "marqdo-ext-cache",
+      "source_sha": "0357907e1decf0f4cb3057505a96077cacbe98b1",
+      "source_tree_digest": "sha256:644ec1847e13ac489b32bba3b9cbf38fe9ab60139d5c1b35892f5f83cb252ca1",
+      "transform_digest": "sha256:4c743f4925afe31f37c951315e67a2c894f214d057b69f9458f9ea377278be45"
+    },
+    {
+      "id": "security",
+      "path": "security",
+      "projected_tree_digest": "sha256:676bfbb6f52559743d1a24f26a0b8f13c90cc408eae30ac95c54b60c73911622",
+      "repository": "marqdo-ext-security",
+      "source_sha": "693901824947422bac4a5f89f2af41b349dbc579",
+      "source_tree_digest": "sha256:278154e37265cb4610e9d454dc7cb596bf609a2bf1daa509a9f36a31ba52ad89",
+      "transform_digest": "sha256:676bfc8b1e7482cc3e7e2dd332ab4b05f388e50534e2501c00cc6d4faef88fe8"
+    },
+    {
+      "id": "browser",
+      "path": "browser",
+      "projected_tree_digest": "sha256:23978ea97813d575c15a553076e0890ead60cda46662ef8fc7e65496d84c4873",
+      "repository": "marqdo-ext-browser",
+      "source_sha": "35c1a75fd00281e82d81f5dea5cdc853c93e9871",
+      "source_tree_digest": "sha256:1bbe32552a01dab9de3e00b7391cfef759241e76d4c80ad902585e0c3b222aed",
+      "transform_digest": "sha256:b3fca0b0ca7f75dbb218ac8f872aac813e662598ca26900ebe7a29c086c7db28"
+    },
+    {
+      "id": "document",
+      "path": "document",
+      "projected_tree_digest": "sha256:ecc780291ba1d87675fe2b84a7d7a6999865940fa69b9ffed559bed992fa49d8",
+      "repository": "marqdo-ext-document",
+      "source_sha": "eb88be346aa16703877754d5239c4c98421260d2",
+      "source_tree_digest": "sha256:1806ce1bedad44e0d478c9db2a7783017e6783cb6c12ccad82142779c30d0e63",
+      "transform_digest": "sha256:b04176230982a30a24d1fc6c510910755185298a259d2d38e93ae98aa46a9915"
+    },
+    {
+      "id": "archive",
+      "path": "archive",
+      "projected_tree_digest": "sha256:02e719160cb78d3644e047756cd8e9d98df81b18de64e5b795267b3802ee13df",
+      "repository": "marqdo-ext-archive",
+      "source_sha": "6ce22eee809593e2f1390ad01cff7255e05bdd28",
+      "source_tree_digest": "sha256:2c290f685c78e7bad0fe93097080360c81d411fec8fca239b1d0bf2f131fe569",
+      "transform_digest": "sha256:28d980c8325e2427d60424851c811627bb8d7c5c96bb5bd024dced5ba7fac029"
+    },
+    {
+      "id": "engineering",
+      "path": "engineering",
+      "projected_tree_digest": "sha256:e07ee0d88a55d0093ab3c2c23c4777496e09437b39cf5a90368b7e455a46d553",
+      "repository": "marqdo-ext-engineering",
+      "source_sha": "b9f3ddba05f1f2a7df4163087d059aacc07fba79",
+      "source_tree_digest": "sha256:1d75731fb75af53a228512c8a1b3ba0159cafaa5513171a4006804cc32b94f9f",
+      "transform_digest": "sha256:ec7064fa196bc7f0cd21b05a8f4caf3c439fe54e38dca667e6b5bc24d4da2f3c"
+    },
+    {
+      "id": "regex",
+      "path": "regex",
+      "projected_tree_digest": "sha256:554ee9da691ca0e6fec05bfd054f140327c60c28279e8000a6cb9852dca93c9f",
+      "repository": "marqdo-ext-regex",
+      "source_sha": "d5694cdfb0f9a5c6b60d2ba8349d5f24e7f97d2b",
+      "source_tree_digest": "sha256:c7564d22f8eef58db5f503f3c5655fe3ea80a47a62dc835bb9a63a9fd290962c",
+      "transform_digest": "sha256:e44c7880bf84f1b636e3796881f3c8840f26062d386191792d33bcb18365363e"
+    },
+    {
+      "id": "datetime",
+      "path": "datetime",
+      "projected_tree_digest": "sha256:abe382b9974b1e4c85666a53cea8383157bcc733be626979d6a824d2ac95c4e7",
+      "repository": "marqdo-ext-datetime",
+      "source_sha": "5e2e2a1b34455c123dd5023e4cb958e7c99eeb8b",
+      "source_tree_digest": "sha256:a5fe815e6fa2164e939751e9c7bbae373745ca4e59123218fce762cd5c31dc4d",
+      "transform_digest": "sha256:25ab3de6d71514fda3039cbd6a418c09dc2a8c2ac68f52058c9ed2cdaab94694"
+    },
+    {
+      "id": "web-design",
+      "path": "web-design",
+      "projected_tree_digest": "sha256:32a37c5c2265cb8d0a33ec808d7883ad8295a4577f4bb8be6443448fa088b982",
+      "repository": "marqdo-ext-web-design",
+      "source_sha": "957d6620ddc672f5c8f661b3b43ad2149eaad41a",
+      "source_tree_digest": "sha256:7744a38ef4a972ae36167321c3c941f9419e7b9ec4bd5d43fad0929c8b52306b",
+      "transform_digest": "sha256:06a11b3868c41063d4058b847bff924da2febb3bbb6dd934221615de99bce116"
+    },
+    {
+      "id": "web-preview",
+      "path": "web-preview",
+      "projected_tree_digest": "sha256:05d2d629bf619c053de9eee26cb49a87e7595cb0449b57d1390247856fc93626",
+      "repository": "marqdo-ext-web-preview",
+      "source_sha": "37cb3c2916755a08cef34b488c21ff62c7c09160",
+      "source_tree_digest": "sha256:4582afa9659dd38eb60cd0944b5f3c96c1a53147d3460285fdaf770b4624e75d",
+      "transform_digest": "sha256:c304daa2493cda280cdaf5ae3b8d954c8282c9a131d3fede438f49febb2df220"
+    }
+  ],
+  "generated": [
+    {
+      "kind": "public-domain-checker",
+      "path": "scripts/check-domain.py"
+    },
+    {
+      "kind": "governed-workflow",
+      "path": ".github/workflows/ci.yml"
+    },
+    {
+      "kind": "governed-workflow",
+      "path": ".github/workflows/release.yml"
+    }
+  ],
+  "projected_tree_digest": "sha256:7d07f88e11efea2964f3f3f9f9eed1445094fb8624d4340326f1fdc01e7f5c4a",
+  "projection_policy_digest": "sha256:8504168219967d31872114b321fe6e44d7043d666d1fea3c9e256d8e705841e3",
+  "public_repository": "marqdo-ext",
+  "schema": "marqdo.public-source-map",
+  "schema_version": 1,
+  "source": {
+    "domain_sha": "adeda35fe6d0be85deaf0b921b82f9700c9f2bbc",
+    "root_sha": "d430373b154393271ea3ad5e4908d78e5f6bb3e3"
+  },
+  "transforms": [
+    {
+      "path": "AGENTS.md",
+      "projected_digest": "sha256:20e02c57bc515169a62bd5de4efc7b0be574249efca05b17ef4bbdfba3edcadf",
+      "replacements": 1,
+      "source_digest": "sha256:92b8a2d16d86f6c1da5c7a224bca2d39e2e30ac252203924b279eca355a963fc"
+    },
+    {
+      "path": "README.md",
+      "projected_digest": "sha256:606dac5cc28aa3d1faf9c01885419ba129c51c48ca0ccec7c547c508bb2aba6a",
+      "replacements": 2,
+      "source_digest": "sha256:7c1ceef98ea1fc925913e84fff6e160b288aa0d189e9274ac2ffc65d88d9358e"
+    },
+    {
+      "path": "domains/web/AGENTS.md",
+      "projected_digest": "sha256:917269ff904c8e4a68254fad34c541739c6e0ced2371bc139f31f9c23d861ec8",
+      "replacements": 5,
+      "source_digest": "sha256:f2a1dc396da1c987c6b3f7e861870e96cdd9973843c5c1d3324596dff1c4c645"
+    },
+    {
+      "path": "domains/web/README.md",
+      "projected_digest": "sha256:baf3fc5d72932c79e2d2029c24c07226b2e1df763670cb9fc53ff5d949d9381f",
+      "replacements": 6,
+      "source_digest": "sha256:2c59339b5cb9a34cbccec726e3c4faea8dacdd7f016474368b3abe27776bd9d3"
+    },
+    {
+      "path": "domains/web/docs/DEVELOPMENT.md",
+      "projected_digest": "sha256:c385ff329236b7b3102d7dbc0b404d982142aa80a409129fecd48e429b934569",
+      "replacements": 7,
+      "source_digest": "sha256:4a5349a2603be33828e6e2f3260d786a40d532ab1f5e65c8d492b9425d459862"
+    },
+    {
+      "path": "domains/web/docs/WEB-04-delivery.md",
+      "projected_digest": "sha256:7b0c6d677273a6af6e33aebfea65900604ae2c397d64cb0a0f9269eea56f46c2",
+      "replacements": 2,
+      "source_digest": "sha256:79c83345c8230de12ae3c618d34cbb472ab3803b1d5b0c1f590449073fe0a2ec"
+    },
+    {
+      "path": "domains/web/docs/WEB-DESIGN.md",
+      "projected_digest": "sha256:59587c2c75acefb05e8d773df3ad1233e4d2a32346306604200d64b2d4c1c09f",
+      "replacements": 2,
+      "source_digest": "sha256:063ac0eb4cff386cd47b762f5e2e3992e5e16262585e171fc11f9aec0d6bf089"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科研工作台（生产实现试验）</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <strong>科研工作台</strong>
+  <span class="badge">生产实现试验：真实持久化与错误处理</span>
+</header>
+<main>
+  <section class="panel" aria-label="统计">
+    <h2>统计</h2>
+    <p id="stats" data-testid="stats">加载中…</p>
+  </section>
+  <section class="panel" aria-label="创建任务">
+    <h2>创建任务</h2>
+    <form id="create-form">
+      <label>标题 <input name="title" id="title" required maxlength="120"></label>
+      <label>优先级
+        <select name="priority" id="priority">
+          <option value="normal">normal</option>
+          <option value="high">high</option>
+          <option value="low">low</option>
+        </select>
+      </label>
+      <button type="submit">创建</button>
+    </form>
+    <p class="error hidden" id="error" role="alert" data-testid="error"></p>
+  </section>
+  <section class="panel" aria-label="任务列表">
+    <h2>任务列表</h2>
+    <input id="search" placeholder="搜索任务标题" aria-label="搜索任务">
+    <ul id="tasks" data-testid="tasks"></ul>
+  </section>
+</main>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

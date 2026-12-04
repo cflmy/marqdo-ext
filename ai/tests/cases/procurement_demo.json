@@ -1,0 +1,56 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "procurement_demo",
+  "kind": "fixture",
+  "scenario": "valid_procurement",
+  "entry": "examples/procurement/index.mq.md",
+  "function": "demo",
+  "args": [
+    "选项={config: {endpoint: \"127.0.0.1:${PORT}\", transport: \"tcp\", model: \"fixture-model\"}}"
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": true,
+      "value": {
+        "recommended": [
+          "A"
+        ],
+        "pending": [
+          {
+            "supplier_id": "D"
+          },
+          {
+            "supplier_id": "E"
+          }
+        ],
+        "excluded": [
+          {
+            "supplier_id": "B"
+          },
+          {
+            "supplier_id": "C"
+          }
+        ],
+        "requires_human_approval": true
+      }
+    }
+  },
+  "request_asserts": {
+    "count": 1,
+    "body_present": [
+      "evidence_id"
+    ],
+    "body_absent": [
+      "price",
+      "verified",
+      "120",
+      "20270101"
+    ]
+  }
+}

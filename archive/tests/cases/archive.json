@@ -1,0 +1,32 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "archive",
+  "file": "compress.mq.md",
+  "dep_alias": "compress",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "text",
+        "value": "hello 世界"
+      }
+    ],
+    "type": "list"
+  }
+}

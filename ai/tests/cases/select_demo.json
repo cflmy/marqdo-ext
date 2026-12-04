@@ -1,0 +1,38 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "select_demo",
+  "kind": "fixture",
+  "scenario": "valid_select",
+  "entry": "examples/quantum/select_catalog.mq.md",
+  "function": "demo",
+  "args": [
+    "选项={config: {endpoint: \"127.0.0.1:${PORT}\", transport: \"tcp\", model: \"fixture-model\"}}"
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": true,
+      "value": {
+        "status": "selected",
+        "sources": [
+          {
+            "unit_id": "unit-norm",
+            "key": "k1"
+          },
+          {
+            "unit_id": "unit-born",
+            "key": "k2"
+          }
+        ]
+      }
+    }
+  },
+  "request_asserts": {
+    "count": 1
+  }
+}

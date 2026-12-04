@@ -1,0 +1,22 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "physics_not_normalized",
+  "kind": "local",
+  "entry": "examples/quantum/physics.mq.md",
+  "function": "analyze",
+  "args": [
+    "a=1",
+    "b=1",
+    "测量基=\"计算基\""
+  ],
+  "grants": [],
+  "mode": null,
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": false,
+      "code": "quantum.not_normalized"
+    }
+  }
+}

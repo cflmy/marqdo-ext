@@ -1,0 +1,18 @@
+{
+  "name": "research-workbench-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Production delivery trial of the Marqdo research workbench design (WEB-04)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/api.test.js",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.0"
+  }
+}

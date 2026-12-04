@@ -1,0 +1,26 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "physics_deterministic",
+  "kind": "local",
+  "entry": "examples/quantum/physics.mq.md",
+  "function": "analyze",
+  "args": [
+    "a=0.6",
+    "b=0.8",
+    "测量基=\"计算基\""
+  ],
+  "grants": [],
+  "mode": null,
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": true,
+      "value": {
+        "p0": 0.36,
+        "p1": 0.64,
+        "norm": 1.0
+      }
+    }
+  }
+}

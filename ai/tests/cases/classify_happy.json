@@ -1,0 +1,39 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "classify_happy",
+  "kind": "fixture",
+  "scenario": "valid_classify",
+  "entry": "tests/integration/classify.mq.md",
+  "function": "主流程",
+  "args": [
+    "端点=\"127.0.0.1:${PORT}\""
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": true,
+      "value": {
+        "label": "方法A"
+      }
+    },
+    "meta": {
+      "finish": "stop"
+    }
+  },
+  "request_asserts": {
+    "count": 1,
+    "model": "fixture-model",
+    "stream_false": true,
+    "body_present": [
+      "请选择一种方法"
+    ],
+    "body_absent": [
+      "MARQDO"
+    ]
+  }
+}

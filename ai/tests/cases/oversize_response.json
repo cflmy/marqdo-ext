@@ -1,0 +1,26 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "oversize_response",
+  "kind": "fixture",
+  "scenario": "oversize_response",
+  "entry": "tests/integration/response_limit.mq.md",
+  "function": "主流程",
+  "args": [
+    "端点=\"127.0.0.1:${PORT}\""
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": false,
+      "code": "ai.output_truncated"
+    }
+  },
+  "request_asserts": {
+    "count": 1
+  }
+}

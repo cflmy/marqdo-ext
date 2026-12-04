@@ -1,0 +1,4 @@
+node_modules/
+workbench-data.json
+test-results/
+playwright-report/

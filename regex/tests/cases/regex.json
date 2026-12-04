@@ -1,0 +1,89 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "regex",
+  "file": "regex.mq.md",
+  "dep_alias": "regex",
+  "args": [],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "items": [
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "text",
+        "value": "regex.invalid"
+      },
+      {
+        "type": "text",
+        "value": "regex.unsupported"
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "type": "bool",
+        "value": true
+      },
+      {
+        "items": [
+          {
+            "type": "text",
+            "value": "aab"
+          },
+          {
+            "type": "text",
+            "value": "aa"
+          },
+          {
+            "type": "text",
+            "value": "b"
+          }
+        ],
+        "type": "list"
+      }
+    ],
+    "type": "list"
+  }
+}

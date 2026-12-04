@@ -1,0 +1,224 @@
+# 本仓只登记直接子组件。Gitlink 是提交身份唯一权威，.gitmodules 是权威远端唯一记录。
+# Web 作者合同是逻辑子域 domains/web/，不新增 gitlink 层级。
+
+[[component]]
+id = "math"
+path = "math"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "数值算法、统计、符号数学及绘图"
+requires = ["cli", "std-core", "std-collections", "std-text"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "linalg"
+path = "linalg"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "复数、矩阵、分解及数值线性代数"
+requires = ["cli", "math"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "quantum"
+path = "quantum"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "量子电路、态向量、采样与模拟"
+requires = ["cli", "linalg"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "http"
+path = "http"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "HTTP、URL、SSE 与报文生命周期"
+requires = ["cli", "std-net", "std-text", "std-encoding"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "websocket"
+path = "websocket"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "WebSocket 握手、帧与连接语义"
+requires = ["cli", "http"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "ai"
+path = "ai"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "模型协议、流式输出与工具调用数据"
+requires = ["cli", "http", "std-data"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "mcp"
+path = "mcp"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "MCP 协议、传输、发现和调用"
+requires = ["cli", "http", "std-system"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "crypto"
+path = "crypto"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "成熟密码学实现的封装"
+requires = ["cli", "std-encoding"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "database"
+path = "database"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "SQL 参数绑定、事务和驱动连接"
+requires = ["cli", "std-data"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "storage"
+path = "storage"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "本地和对象存储接口"
+requires = ["cli", "std-fs"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "cache"
+path = "cache"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "TTL、缓存和失效"
+requires = ["cli", "std-system"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "security"
+path = "security"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "应用身份、会话及权限模型"
+requires = ["cli", "crypto", "http"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "browser"
+path = "browser"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "浏览器宿主、WASM 适配、DOM 和事件"
+requires = ["cli"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "document"
+path = "document"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "Markdown 结构与显式文档编辑"
+requires = ["cli", "std-fs", "std-text"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "archive"
+path = "archive"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "压缩、安全归档和解包"
+requires = ["cli", "std-text", "std-fs"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "engineering"
+path = "engineering"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "工程操作、文件补丁与产物"
+requires = ["cli", "document", "archive"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "regex"
+path = "regex"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "正则匹配、捕获、扫描和替换"
+requires = ["cli", "std-text"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "datetime"
+path = "datetime"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "IANA 时区、DST 和高级日历"
+requires = ["cli", "std-system"]
+checks_with = []
+release = "optional"
+
+[[component]]
+id = "web-design"
+path = "web-design"
+kind = "extension"
+state = "active"
+owner = "cflmy"
+scope = "设计文档解释、校验、组件图及交付"
+requires = ["cli"]
+checks_with = []
+release = "optional"
+entry = "scripts/ci.sh"
+
+[[component]]
+id = "web-preview"
+path = "web-preview"
+kind = "tool"
+state = "active"
+owner = "cflmy"
+scope = "通用原型渲染及 web 命令发行"
+requires = ["cli", "web-design"]
+checks_with = []
+release = "optional"
+entry = "scripts/ci.sh"
