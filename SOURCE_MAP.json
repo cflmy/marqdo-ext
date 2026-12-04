@@ -195,14 +195,14 @@
       "path": ".github/workflows/release.yml"
     }
   ],
-  "projected_tree_digest": "sha256:8766d468749a56bc958b819c51644281a43bb7d2bd66760201c93e547fd11ebc",
+  "projected_tree_digest": "sha256:94a46199ba29b7018204bb8818a203542ecde0623be8f54676fd6e958a666a5e",
   "projection_policy_digest": "sha256:8504168219967d31872114b321fe6e44d7043d666d1fea3c9e256d8e705841e3",
   "public_repository": "marqdo-ext",
   "schema": "marqdo.public-source-map",
   "schema_version": 1,
   "source": {
     "domain_sha": "adeda35fe6d0be85deaf0b921b82f9700c9f2bbc",
-    "root_sha": "d430373b154393271ea3ad5e4908d78e5f6bb3e3"
+    "root_sha": "98473f7e36b94e036dfd6b42504df4f5da5f339e"
   },
   "transforms": [
     {
