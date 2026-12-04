@@ -12,7 +12,7 @@ Marqdo **Web 领域聚合仓库**（状态：`active`，WEB-05 已完成；Desig
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | 领域治理与开发流程：组件关系、依赖规则、激活门禁、组件→领域→根候选晋升、三层验收、工单路由 |
 | [examples/research-workspace/](examples/research-workspace/) | 根规范 §8 科研工作台示例（六个 `.mq.md` 原样收录）；入口 Analysis 已由 WEB-00 实测，Design/Preview 解释前整体仍 `UNVERIFIED` |
 | [tests/README.md](tests/README.md) | 领域/跨组件验收的目录、证据与当前状态 |
-| [docs/evidence/WEB-00-analysis-probe.md](docs/evidence/WEB-00-analysis-probe.md) | WEB-00：真实 CLI Analysis 3 对合同依赖的探测证据（入口/链接/目标/负例，PASS） |
+| docs/evidence/WEB-00-analysis-probe.md | WEB-00：真实 CLI Analysis 3 对合同依赖的探测证据（入口/链接/目标/负例，PASS） |
 | [components.toml](components.toml) | 直接子组件的治理记录（Design/Preview active 并登记 entry，web-components planned） |
 
 ## 领域边界

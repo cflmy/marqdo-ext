@@ -37,4 +37,4 @@ Web 领域**唯一设计文档解释实现**。本仓库交付独立 Rust librar
 - `src/document.rs`：精确 anchor 选 Knowledge H2、直接保留 H3、GFM `组件` 表 AST/表头/单元格/Link 选择。
 - `src/lib.rs`：递归布局、实例、宽度/行/槽校验、包含环与深度/模块/字节上限、稳定诊断、源身份与确定性 handoff。
 - `tests/design_contract.rs`：8 个真实 CLI 契约测试（正例 + 负例）；`scripts/ci.sh` 为显式验收入口。
-- 未完成：WEB-03 完整 handoff/组件图/单组件切片、组件 CI 服务与 WEB-05；内容投影、并发一致性与主要安全负例已实现；证据见 [docs/evidence/WEB-01-design-core.md](docs/evidence/WEB-01-design-core.md)。
+- 未完成：WEB-03 完整 handoff/组件图/单组件切片、组件 CI 服务与 WEB-05；内容投影、并发一致性与主要安全负例已实现；证据见 docs/evidence/WEB-01-design-core.md。

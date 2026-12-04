@@ -143,4 +143,4 @@ Analysis 字段或 resolver 公共合同缺陷归 CLI；作者面语义冲突或
 - `web check|preview|handoff`：check 输出模型摘要；preview 生成离线单文件 HTML（CSP、原型标识、场景面板、模拟按钮、重置、构建摘要）；handoff 原子写 Markdown 交付。
 - 输出目录/文件默认不覆盖；staging→rename 原子发布；拒绝符号链接目标；退出码 0/1/2 与 stderr 诊断。
 - `scripts/ci.sh` 用真实 CLI 安装/运行/卸载 `web` Tool 并验证 CLI 二进制不变。
-- 未完成：真实浏览器行为与 responsive 验收、图片/本地 raster 资产、完整安全负例矩阵、超时/预算边界、WEB-05 冷安装。证据见 [docs/evidence/WEB-02-preview-candidate.md](docs/evidence/WEB-02-preview-candidate.md)。
+- 未完成：真实浏览器行为与 responsive 验收、图片/本地 raster 资产、完整安全负例矩阵、超时/预算边界、WEB-05 冷安装。证据见 docs/evidence/WEB-02-preview-candidate.md。

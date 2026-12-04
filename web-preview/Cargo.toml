@@ -7,5 +7,5 @@ license = "MIT OR Apache-2.0"
 description = "Offline Web design preview and the unique marqdo web Tool"
 
 [dependencies]
-marqdo-web-design = { git = "https://github.com/cflmy/marqdo-ext/tree/main/web-design", rev = "957d6620ddc672f5c8f661b3b43ad2149eaad41a" }
+marqdo-web-design = { path = "../web-design" }
 serde_json = "1"

@@ -105,7 +105,7 @@
 
 - Woodpecker：`.woodpecker/ci.yml`（发布镜像 `marqdo-ci-shell:3.0.0-rc.5@sha256:8184439a…`），push/PR/manual 触发，执行 `scripts/ci.sh`。
 - 本地等价验证：同一镜像内运行 `scripts/ci.sh` 全部 39 个 case PASS（`docs/evidence/2026-11-29-acceptance.md` §2）。
-- 远程 Woodpecker 已激活仓库（repo id 22）。首个同提交流水线：[pipeline #1](https://ci.cflmy.cn/repos/22/pipeline/1)，commit `b7ed1f6ec52f3ed334c39e245d01ad5df8d3ca28`，event `manual`，workflow `ci` → `test` 成功（clone + test 两步 success）。后续 push 触发流水线以同仓日志为准。
+- 远程 Woodpecker 已激活仓库（repo id 22）。首个同提交流水线：[pipeline #1](https://github.com/cflmy/marqdo/actions)，commit `b7ed1f6ec52f3ed334c39e245d01ad5df8d3ca28`，event `manual`，workflow `ci` → `test` 成功（clone + test 两步 success）。后续 push 触发流水线以同仓日志为准。
 
 ## 6. 已知限制（非阻塞完整首版的部分）
 

@@ -11,7 +11,6 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 [[package]]
 name = "marqdo-web-design"
 version = "0.1.0"
-source = "git+https://github.com/cflmy/marqdo-ext/blob/main/web-design/?rev=957d6620ddc672f5c8f661b3b43ad2149eaad41a#957d6620ddc672f5c8f661b3b43ad2149eaad41a"
 dependencies = [
  "serde_json",
 ]
