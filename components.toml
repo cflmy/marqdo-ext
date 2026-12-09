@@ -189,6 +189,17 @@ checks_with = []
 release = "optional"
 
 [[component]]
+id = "foreign"
+path = "foreign"
+kind = "extension"
+state = "planned"
+owner = "cflmy"
+scope = "外联高级封装：任务校验、顺序批量、结果整理与错误指引"
+requires = ["cli"]
+checks_with = []
+release = "optional"
+
+[[component]]
 id = "datetime"
 path = "datetime"
 kind = "extension"

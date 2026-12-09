@@ -101,7 +101,7 @@ MARQDO_BIN=/absolute/path/to/frozen/marqdo
 ```
 
 `tool.json` 的合同示例只写在 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) 中，作为目标清单
-（`requires {api_revision: 1, analysis: 3}`，不声明 Observation，无兼容字段）。本仓库
+（`requires.protocols`：`marqdo.analysis` 的 `document_ast`/`function_signature`；不声明 Observation 或版本成员）。本仓库
 当前不提交 `tool.json`，版本号 `0.1.0` 是规范建议值，不代表已发布。
 
 ## 文档

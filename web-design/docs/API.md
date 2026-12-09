@@ -37,6 +37,6 @@ pub fn handoff(design: &Design) -> String;
 
 ## 实现状态（WEB-01 核心候选）
 
-`load` 已实现：真实 CLI Analysis 3 摄入、精确 anchor 选 Knowledge H2、`组件` 表递归布局、宽度/行/槽校验、包含环与资源上限、稳定诊断与源身份；`handoff` 目前输出确定性的组件树与来源摘要。
+`load` 已实现：真实 CLI 无版本 `marqdo.analysis` 摄入、精确 anchor 选 Knowledge H2、`组件` 表递归布局、宽度/行/槽校验、包含环与资源上限、稳定诊断与源身份；`handoff` 目前输出确定性的组件树与来源摘要。
 
 `InputDecl`/`EventDecl`/`Scenario`/`Interaction`/`Dependency`/`Acceptance` 已导出；`ContentBlock`/`ContentLink` 已导出（安全结构投影，raw HTML 为占位）。未导出/未实现：`DesignGraph` 的完整组合图与 WEB-03 的组件切片/漂移标识。按 provisional 约定，这些可在 WEB-01 完成前破坏式调整；Preview 不得自行实现上述解释。

@@ -154,6 +154,15 @@
       "transform_digest": "sha256:e44c7880bf84f1b636e3796881f3c8840f26062d386191792d33bcb18365363e"
     },
     {
+      "id": "foreign",
+      "path": "foreign",
+      "projected_tree_digest": "sha256:8af56d4e12f2e9cde5d8bac55175cf185cf4b07c615e3bcbf4073a24b3f6daa7",
+      "repository": "marqdo-ext-foreign",
+      "source_sha": "fb01a0135a82ab1ef00830d7c618228f1309015d",
+      "source_tree_digest": "sha256:4de729c47ad11aaa71c53850e68d0cc296c217fb9a27fd013f3dae09b5ddd53c",
+      "transform_digest": "sha256:41c9b1c6c2313c0a0f90be1b92fe73b36418889007990ef1daa472b87192a67f"
+    },
+    {
       "id": "datetime",
       "path": "datetime",
       "projected_tree_digest": "sha256:abe382b9974b1e4c85666a53cea8383157bcc733be626979d6a824d2ac95c4e7",
@@ -165,20 +174,20 @@
     {
       "id": "web-design",
       "path": "web-design",
-      "projected_tree_digest": "sha256:f9ff09575d63677f28cd164990805dc2f0a53203a29f6913ed50b94280d8ef9b",
+      "projected_tree_digest": "sha256:f2faa8a1ed9222220cc194d41be66c8701bb12b82da46f8241b1587fe20634ae",
       "repository": "marqdo-ext-web-design",
-      "source_sha": "5e37193be736b6824aea81fbfdafb7a51f578055",
-      "source_tree_digest": "sha256:c67bfd76deb7ac80d9ce20fb3e27d30a5e469f2ddf7767de87cbb85f874dc3a2",
-      "transform_digest": "sha256:94a451a3d332b7e9fc6e0b859f68c67a5b87fb28e8db56d5f6363c14905709e1"
+      "source_sha": "4b16a7693ec159d832c4bf95dfebe01fbc9081a5",
+      "source_tree_digest": "sha256:4c0425dfb4e74762415870779e06cc7ed4c66117a2bcd4903fcf8410ac20141c",
+      "transform_digest": "sha256:34ac2e4b82b8c13bceeea384dffd4cb67ee2953a49bd186efba37626a4dbb6fa"
     },
     {
       "id": "web-preview",
       "path": "web-preview",
-      "projected_tree_digest": "sha256:77ec3e690e3f4538fcdd7560c308f9d3473c0bd5ea02e8c95108086f0b468ce7",
+      "projected_tree_digest": "sha256:4151fab8802758f6de21fab7a6a9454d774d8dfac31c7d22cdf56ccceb45872f",
       "repository": "marqdo-ext-web-preview",
-      "source_sha": "bf853236104b16c40b60cf7621356633e0d1eef1",
-      "source_tree_digest": "sha256:b561c038ba5c4433e9446effeafa305c52da101a32971ae296253c0b3ad18117",
-      "transform_digest": "sha256:918475c961e6882bf4ca7cafec2990fe153759ec094bb0cac299a388afa55282"
+      "source_sha": "0c8659c9f149131db0ddf1744474d6ad21c97b68",
+      "source_tree_digest": "sha256:e46df3e340ffa46d3c00d8328851177e975612cfcc32691b98039f02dd3a3ef2",
+      "transform_digest": "sha256:6975620d2cb2207edb948d3b12f6c1d034bd8a924912f5b9b10c9ee62b0e18dd"
     }
   ],
   "generated": [
@@ -195,27 +204,27 @@
       "path": ".github/workflows/release.yml"
     }
   ],
-  "projected_tree_digest": "sha256:68ad24df864e3e5baaae82f5046ece415c3e73bfa2cafb760e0d222a12a1bb0c",
-  "projection_policy_digest": "sha256:af2708d412d111dface1f763e9b971a3ec7b42f1037a9257e13c4adbfb0ee5e3",
+  "projected_tree_digest": "sha256:45d712e32c95ef2be045ea59516611a797f7980f77e92e3923425a52b1e2c8df",
+  "projection_policy_digest": "sha256:ecc8cb290ba975e07a5864f341dafdc6a352f6bf2e120a63b6e1d2c1b16360ca",
   "public_repository": "marqdo-ext",
   "schema": "marqdo.public-source-map",
   "schema_version": 1,
   "source": {
-    "domain_sha": "43b2484b4ef72a1676784130507b65de03b96e8b",
-    "root_sha": "03c3c6b7a046a60816b5fc022414bbd76a9d4e93"
+    "domain_sha": "a383e35f50e2fb35519f0248068c4383f9b9377c",
+    "root_sha": "103dd17dd82e3f9997e6959f18c8796ccccfab99"
   },
   "transforms": [
     {
       "path": "AGENTS.md",
-      "projected_digest": "sha256:20e02c57bc515169a62bd5de4efc7b0be574249efca05b17ef4bbdfba3edcadf",
+      "projected_digest": "sha256:e31c86779b2bc513bf47afd5ca4f556705cbb4e0c55be2cd1d4d941171c7120d",
       "replacements": 1,
-      "source_digest": "sha256:92b8a2d16d86f6c1da5c7a224bca2d39e2e30ac252203924b279eca355a963fc"
+      "source_digest": "sha256:dd21627e45e78d77e146cee5296efc8ee80def7959e3e5eabbacd1055150f70d"
     },
     {
       "path": "README.md",
-      "projected_digest": "sha256:606dac5cc28aa3d1faf9c01885419ba129c51c48ca0ccec7c547c508bb2aba6a",
+      "projected_digest": "sha256:994581635f2254eae20d5800d5dc71ec3dd07e8b3fe7871ecce8fce3527309cc",
       "replacements": 2,
-      "source_digest": "sha256:7c1ceef98ea1fc925913e84fff6e160b288aa0d189e9274ac2ffc65d88d9358e"
+      "source_digest": "sha256:450394ee003e9599b6cd5f0b11b45e8dabf9fae8be7ec6d2c56e1e5f4cde6933"
     },
     {
       "path": "domains/web/AGENTS.md",

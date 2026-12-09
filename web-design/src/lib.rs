@@ -1,8 +1,8 @@
 //! Marqdo Web Design — the single interpreter of the Web author contract over
-//! public CLI Analysis 3 (WEB-01/WEB-03).
+//! public CLI 无版本 `marqdo.analysis` (WEB-01/WEB-03).
 //!
 //! The library never parses Markdown itself: it runs the verified CLI's public
-//! `check --emit`, consumes Analysis 3 units/anchors/AST/spans/references, and
+//! `check --emit`, consumes 无版本 `marqdo.analysis` units/anchors/AST/spans/references, and
 //! binds design links by exact candidate path + anchor. Diagnostics carry stable
 //! codes with source path/span. Engine failures (missing CLI, protocol drift,
 //! stale/tampered Analysis) are distinct from author-contract errors so hosts can
@@ -11,6 +11,7 @@
 pub mod analysis;
 pub mod diagnostic;
 pub mod document;
+pub mod extensions;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};

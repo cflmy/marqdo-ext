@@ -8,6 +8,9 @@ use std::time::Duration;
 use serde_json::Value;
 
 use crate::diagnostic::{span_from, Diagnostic, Diagnostics, LoadError};
+use crate::extensions::{
+    reject_duplicate_keys, validate_extensions as validate_extension_map, Extensions,
+};
 
 static UNIQUE: AtomicU64 = AtomicU64::new(0);
 
@@ -127,6 +130,12 @@ pub fn analyze(cli: &Path, document: &Path, root: &Path) -> Result<Module, LoadE
             format!("cannot read emitted Analysis: {error}"),
         )])
     })?;
+    reject_duplicate_keys(&raw).map_err(|detail| {
+        LoadError::Engine(vec![Diagnostic::error(
+            "web.engine.protocol",
+            format!("Analysis JSON is rejected: {detail}"),
+        )])
+    })?;
     let analysis: Value = serde_json::from_slice(&raw).map_err(|error| {
         LoadError::Engine(vec![Diagnostic::error(
             "web.engine.analysis",
@@ -180,11 +189,45 @@ fn validate_analysis(analysis: &Value, document: &Path, root: &Path) -> Result<(
             "CLI output is not marqdo.analysis".to_string(),
         ));
     }
-    if analysis["schema_version"].as_u64() != Some(3) {
+    if analysis.get("schema_version").is_some() {
         return Err(engine(
             "web.engine.protocol",
-            "Analysis schema_version must be 3".to_string(),
+            "Analysis carries the retired schema_version member; the current marqdo.analysis contract has no protocol version. Regenerate it with the current CLI and reinstall the web Tool.".to_string(),
         ));
+    }
+    if let Some(map) = analysis.get("extensions").and_then(Value::as_object) {
+        let decoded: Extensions =
+            serde_json::from_value(Value::Object(map.clone())).map_err(|error| {
+                engine(
+                    "web.engine.protocol",
+                    format!("Analysis extensions are invalid: {error}"),
+                )
+            })?;
+        validate_extension_map("analysis", &decoded).map_err(|detail| {
+            engine(
+                "web.engine.protocol",
+                format!("Analysis extensions are rejected: {detail}"),
+            )
+        })?;
+    }
+    if let Some(diagnostics) = analysis.get("diagnostics").and_then(Value::as_array) {
+        for diagnostic in diagnostics {
+            if let Some(map) = diagnostic.get("extensions").and_then(Value::as_object) {
+                let decoded: Extensions = serde_json::from_value(Value::Object(map.clone()))
+                    .map_err(|error| {
+                        engine(
+                            "web.engine.protocol",
+                            format!("Diagnostic extensions are invalid: {error}"),
+                        )
+                    })?;
+                validate_extension_map("diagnostics[].extensions", &decoded).map_err(|detail| {
+                    engine(
+                        "web.engine.protocol",
+                        format!("Diagnostic extensions are rejected: {detail}"),
+                    )
+                })?;
+            }
+        }
     }
     let modules = analysis["modules"]
         .as_array()
@@ -215,4 +258,53 @@ fn validate_analysis(analysis: &Value, document: &Path, root: &Path) -> Result<(
 
 pub fn engine_diagnostics(error: LoadError) -> Diagnostics {
     error.into_diagnostics()
+}
+
+#[cfg(test)]
+mod protocol_tests {
+    use super::*;
+    use serde_json::json;
+
+    fn document() -> PathBuf {
+        PathBuf::from("index.mq.md")
+    }
+
+    fn root() -> PathBuf {
+        PathBuf::from(".")
+    }
+
+    #[test]
+    fn retired_version_member_is_rejected() {
+        let value = json!({"schema": "marqdo.analysis", "schema_version": 3});
+        let error = validate_analysis(&value, &document(), &root()).unwrap_err();
+        let message = format!("{error:?}");
+        assert!(message.contains("schema_version"), "{message}");
+        assert!(message.contains("Regenerate"), "{message}");
+    }
+
+    #[test]
+    fn unknown_critical_extension_is_rejected() {
+        let value = json!({
+            "schema": "marqdo.analysis",
+            "extensions": {"com.example.metrics": {"critical": true, "data": {}}}
+        });
+        let error = validate_analysis(&value, &document(), &root()).unwrap_err();
+        assert!(
+            format!("{error:?}").contains("com.example.metrics"),
+            "{error:?}"
+        );
+    }
+
+    #[test]
+    fn non_critical_extension_proceeds_to_core_validation() {
+        let value = json!({
+            "schema": "marqdo.analysis",
+            "extensions": {"com.example.metrics": {"critical": false, "data": {"n": 1}}}
+        });
+        let error = validate_analysis(&value, &document(), &root()).unwrap_err();
+        assert!(
+            !format!("{error:?}").contains("com.example.metrics"),
+            "{error:?}"
+        );
+    }
 }

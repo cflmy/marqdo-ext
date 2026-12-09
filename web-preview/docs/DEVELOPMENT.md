@@ -22,7 +22,7 @@
 | 门禁 | 通过条件 |
 | --- | --- |
 | 上游 API 可用 | WEB-01 的 Design 候选 API 已冻结到可消费程度；Preview 只用公开类型，不需要复制解释逻辑 |
-| 真实输入 | 有固定 `MARQDO_BIN`（候选锁定 RC.4 及以后产品制品）与真实 Design 制品；`check --emit` 的 Analysis 3 行为已在真实夹具上确认 |
+| 真实输入 | 有固定 `MARQDO_BIN`（候选锁定 RC.4 及以后产品制品）与真实 Design 制品；`check --emit` 的无版本 `marqdo.analysis` 行为已在真实夹具上确认 |
 | Tool 协议 | `tool.json` 通过 CLI 现行 Tool revision 1 校验；`tool install`/分发/`remove` 在空 HOME、禁网环境真实通过（W27） |
 | 安全负例 | W21–W25 至少一条真实浏览器证据绑定候选 SHA；安全合同不靠字符串检查 |
 | 验收入口 | `scripts/ci.sh` 与 `scripts/package-tool.sh` 存在、可执行、真实通过，并记录命令与退出码 |
@@ -116,7 +116,16 @@ Preview 不重复实现以下任何一项：Markdown 解析、`.mq.md` 章节/�
   "version": "0.1.0",
   "command": "web",
   "entrypoint": "bin/marqdo-web-preview",
-  "requires": {"api_revision": 1, "analysis": 3}
+  "requires": {
+    "protocols": {
+      "marqdo.analysis": {
+        "features": [
+          "marqdo.analysis.document_ast",
+          "marqdo.analysis.function_signature"
+        ]
+      }
+    }
+  }
 }
 ```
 
@@ -124,7 +133,7 @@ Preview 不重复实现以下任何一项：Markdown 解析、`.mq.md` 章节/�
 
 - 这是**目标清单示例**，`name` 与 `0.1.0` 是规范建议值，不代表已发布或已注册。
 - `command` 必须是 `web`，且生态中只能有一个 `web` Tool 入口；本仓库不声明第二个命令。
-- `requires` 只声明 `api_revision: 1` 与 `analysis: 3`；Observation 不用于首版，因此不声明。
+- `requires.protocols` 只声明实际消费的 `marqdo.analysis` 能力；Observation 不用于首版，因此不声明。
 - 不写 `compatibility`、旧协议版本数组或迁移字段；不支持多版本作者面探测。
 - `entrypoint` 与实际 bundle 内的二进制路径一致，且是唯一入口；不增加子命令入口脚本。
 - 激活时 `tool.json` 与 `scripts/package-tool.sh` 一起进入仓库并通过 CI；本仓库在
@@ -142,7 +151,7 @@ JSON 命令结果协议。退出码统一为：`0` 成功；`1` 设计/静态校
 
 | 命令 | Preview 负责 | Design 负责 | CLI（宿主）负责 |
 | --- | --- | --- | --- |
-| `web check ENTRY --unit ANCHOR [--root DIR]` | 解析三条参数与可选 `--root`；以 Design 配置调用 `load`；把诊断按稳定格式写 stderr、摘要写 stdout；返回对应退出码 | 真实 `check --emit`、Analysis 3 校验、设计模型、循环/可达性/限制诊断 | 发现 `tool.json`、分发 argv、按 Tool revision 1 处理 |
+| `web check ENTRY --unit ANCHOR [--root DIR]` | 解析三条参数与可选 `--root`；以 Design 配置调用 `load`；把诊断按稳定格式写 stderr、摘要写 stdout；返回对应退出码 | 真实 `check --emit`、Analysis 3 校验、设计模型、循环/可达性/限制诊断 | 发现 `tool.json`、分发 argv、按当前 `marqdo.cli-tool` 处理 |
 | `web preview ... --out DIR [--theme light\|dark]` | 主题枚举校验；调用 `load`；模型 → 静态投影；资产校验；CSP 计算；同父目录私有 staging 校验后原子发布；`--out` 默认不存在、不覆盖 | 同上，返回完整递归模型与直接输入摘要 | 同上 |
 | `web handoff ... --out FILE` | 校验 `--out`、调用 `handoff`、原子写文件、默认不覆盖；不发明交付格式 | 生成 Markdown 交付内容（源引用、职责、接口、依赖、验收） | 同上 |
 
@@ -258,8 +267,8 @@ JSON 命令结果协议。退出码统一为：`0` 成功；`1` 设计/静态校
 - `cargo build --locked --release`（不联网、不自动 `lock`/`install`），按 `tool.json`
   的 `entrypoint` 安装二进制到 `bin/`，把 `tool.json` 与固定资产放入 bundle；不写入
   未声明的额外入口。
-- 校验清单：`schema == "marqdo.cli-tool"`、`schema_version == 1`、`command == "web"`、
-  `requires == {api_revision: 1, analysis: 3}`、无 `compatibility`；与实际二进制路径一致。
+- 校验清单：`schema == "marqdo.cli-tool"`、无版本成员、`command == "web"`、
+  `requires.protocols` 只含实际能力、无 `compatibility`；与实际二进制路径一致。
 - 输出 bundle 目录（目标 `dist/marqdo-web-preview/`）并打印二进制与 `tool.json` 的
   SHA-256；产物可被离线 `tool install` 使用。构建可重复，记录 SOURCE_DATE_EPOCH/toolchain
   等影响输出的输入。

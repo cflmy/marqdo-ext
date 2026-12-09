@@ -7,7 +7,7 @@
 ```text
 ENTRY + --unit ANCHOR + --root DIR
   -> 静态 marqdo check ENTRY --emit TEMP（固定 CLI 制品）
-  -> 校验 Analysis 3：AST/units/anchors/references/source_digest
+  -> 校验 无版本 `marqdo.analysis`：AST/units/anchors/references/source_digest
   -> 选取 Knowledge H2，解释直接保留 H3 节
   -> 递归解析明确的设计链接（必要时对目标 entry 单独 check --emit）
   -> 设计模型（定义、实例、布局、场景、依赖、来源身份）
@@ -32,7 +32,7 @@ RC.4 Analysis 只包含已静态加载模块，`not_loaded` 不等于缺失。�
 ```text
 Cargo.toml / Cargo.lock
 src/lib.rs        # 公开 API、递归布局/实例/上限/handoff（WEB-01 核心）
-src/analysis.rs   # CLI check --emit 调用、Analysis 3 校验、模块快照
+src/analysis.rs   # CLI check --emit 调用、无版本 `marqdo.analysis` 校验、模块快照
 src/document.rs   # 精确 anchor/H3/GFM 表/Link 选择
 src/diagnostic.rs # 稳定错误码、span、Engine/Design 区分
 tests/design_contract.rs  # 真实 CLI 正例 + 负例
@@ -61,7 +61,7 @@ docs/             # API、开发指南与证据
 
 ## 资源上限
 
-首版工程上限（工程建议，不是已测结果）：100 设计文档、200 定义、1000 实例、深度 12、每行 12 槽、每组件 32 场景/128 转移、每源 1 MiB、总输入 16 MiB、单 Analysis 32 MiB、单图片 4 MiB、资产总量 24 MiB、单次 CLI 调用 20 s、全部静态调用 120 s；超限确定失败并报告来源。缓存只在单次构建内复用，首版不引入持久索引。
+首版工程上限（工程建议，不是已测结果）：100 设计文档、200 定义、1000 实例、深度 12、每行 12 槽、每组件 32 场景/128 转移、每源 1 MiB、总输入 16 MiB、单 无版本 `marqdo.analysis`2 MiB、单图片 4 MiB、资产总量 24 MiB、单次 CLI 调用 20 s、全部静态调用 120 s；超限确定失败并报告来源。缓存只在单次构建内复用，首版不引入持久索引。
 
 ## 发布与证据
 

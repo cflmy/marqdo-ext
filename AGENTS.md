@@ -40,6 +40,7 @@ Marqdo 扩展领域聚合：治理、catalog、Web 逻辑子域（domains/web）
 - `engineering/` - engineering（planned）
 - `regex/` - regex（planned）
 - `datetime/` - datetime（planned）
+- `foreign/` - foreign（planned，外联高级封装）
 - `web-design/` - web-design（active）
 - `web-preview/` - web-preview（active）
 

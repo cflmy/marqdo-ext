@@ -1,4 +1,4 @@
-//! Deterministic selection of the contract's units and GFM tables from Analysis 3.
+//! Deterministic selection of the contract's units and GFM tables from 无版本 `marqdo.analysis`.
 //!
 //! Only public Analysis facts are consumed: unit ids/paths/spans/anchors and the
 //! canonical Markdown AST. No Markdown parser is implemented here; cell text is

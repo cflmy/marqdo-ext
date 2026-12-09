@@ -12,14 +12,19 @@ chmod 0755 "$dist/bin/marqdo-web-preview"
 cat > "$dist/tool.json" <<JSON
 {
   "schema": "marqdo.cli-tool",
-  "schema_version": 1,
   "name": "cflmy.marqdo-web-preview",
   "version": "$version",
   "command": "web",
   "entrypoint": "bin/marqdo-web-preview",
   "requires": {
-    "api_revision": 1,
-    "analysis": 3
+    "protocols": {
+      "marqdo.analysis": {
+        "features": [
+          "marqdo.analysis.document_ast",
+          "marqdo.analysis.function_signature"
+        ]
+      }
+    }
   }
 }
 JSON

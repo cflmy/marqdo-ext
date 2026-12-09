@@ -30,6 +30,7 @@ Marqdo 扩展领域聚合：专业能力扩展的治理、catalog、Web 逻辑�
 | `engineering/` | engineering | `extension` | planned | `marqdo-ext-engineering` |
 | `regex/` | regex | `extension` | planned | `marqdo-ext-regex` |
 | `datetime/` | datetime | `extension` | planned | `marqdo-ext-datetime` |
+| `foreign/` | foreign | `extension` | planned | `marqdo-ext-foreign` |
 | `web-design/` | web-design | `extension` | active | `marqdo-ext-web-design` |
 | `web-preview/` | web-preview | `tool` | active | `marqdo-ext-web-preview` |
 

@@ -1,10 +1,11 @@
 [package]
 name = "marqdo-web-design"
-version = "3.1.0-beta.1"
+version = "3.1.1-beta.1"
 edition = "2021"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
 description = "Deterministic interpreter of the Marqdo Web design contract over public CLI Analysis 3"
 
 [dependencies]
+serde = { version = "1", features = ["derive"] }
 serde_json = "1"
