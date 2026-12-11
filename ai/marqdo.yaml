@@ -1,7 +1,7 @@
 project:
   name: marqdo-ext-ai
   version: 0.1.0
-  marqdo: ">=3.0.0-beta.1,<4.0.0"
+  marqdo: ">=3.1.1-beta.2,<4.0.0"
 
 # 唯一直接依赖：HTTP 报文编解码（显式 Package，锁定精确提交）。
 # Pinned to the merged marqdo-ext-http#13 byte-budget fix (PR #14 merge
@@ -12,4 +12,4 @@ project:
 dependencies:
   http:
     git: https://github.com/cflmy/marqdo-ext/tree/main/http
-    rev: 8fe0bee24c92a5a71747b67fa4f9265993c110b7
+    rev: f999de31665542b3bde5deacc0b1b08d888b06b1
