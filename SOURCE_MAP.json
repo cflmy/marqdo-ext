@@ -156,11 +156,11 @@
     {
       "id": "foreign",
       "path": "foreign",
-      "projected_tree_digest": "sha256:8af56d4e12f2e9cde5d8bac55175cf185cf4b07c615e3bcbf4073a24b3f6daa7",
+      "projected_tree_digest": "sha256:e027779968b3ada06a28fa12159f8cea033c03f14aa1bd2eb2e5b3597e4e0463",
       "repository": "marqdo-ext-foreign",
-      "source_sha": "fb01a0135a82ab1ef00830d7c618228f1309015d",
-      "source_tree_digest": "sha256:4de729c47ad11aaa71c53850e68d0cc296c217fb9a27fd013f3dae09b5ddd53c",
-      "transform_digest": "sha256:41c9b1c6c2313c0a0f90be1b92fe73b36418889007990ef1daa472b87192a67f"
+      "source_sha": "375e7c5ec406a13c30a6fa2f5a7ebd4dfac296a7",
+      "source_tree_digest": "sha256:a3c9d52172dd52ed8ab0e0ca95f69040f8466748cead5995130145fabe76d27e",
+      "transform_digest": "sha256:2765dd90596e50200a10146f85dfa350c5aa4f9a895021ad037386b90ec329d7"
     },
     {
       "id": "datetime",
@@ -204,27 +204,27 @@
       "path": ".github/workflows/release.yml"
     }
   ],
-  "projected_tree_digest": "sha256:631598e3921bbbfcaef1d4450eb3c320f0b8a674d20bef965045c4eeead698eb",
+  "projected_tree_digest": "sha256:de67eb0e00423fac20df7c0a8807edc40a8be058071c28c0626a3cbc25c6d60b",
   "projection_policy_digest": "sha256:ecc8cb290ba975e07a5864f341dafdc6a352f6bf2e120a63b6e1d2c1b16360ca",
   "public_repository": "marqdo-ext",
   "schema": "marqdo.public-source-map",
   "schema_version": 1,
   "source": {
-    "domain_sha": "fb6b10b84e92604a3f93d64931295883dfcd7a9f",
-    "root_sha": "571a6118b48279a19931f3c7b6f2ae25f2ca21fd"
+    "domain_sha": "7eb7f32cca1178e5ad753c908e17adeb37f29a21",
+    "root_sha": "d171dc9098e241b3c96f1abe47b211b4a53143ac"
   },
   "transforms": [
     {
       "path": "AGENTS.md",
-      "projected_digest": "sha256:e31c86779b2bc513bf47afd5ca4f556705cbb4e0c55be2cd1d4d941171c7120d",
+      "projected_digest": "sha256:6a35fa39f2ac5fe6e3770a675b27051bd7811af09fc37ad1a23a03053c058055",
       "replacements": 1,
-      "source_digest": "sha256:dd21627e45e78d77e146cee5296efc8ee80def7959e3e5eabbacd1055150f70d"
+      "source_digest": "sha256:3e20c70a522b8ea329cf3dc0d6c1703e0c5a827b049480fbd483286339e2b953"
     },
     {
       "path": "README.md",
-      "projected_digest": "sha256:994581635f2254eae20d5800d5dc71ec3dd07e8b3fe7871ecce8fce3527309cc",
+      "projected_digest": "sha256:4a81c7e0e23de8e888ac8334240b8f9247023fdb131b4528e333d1326afc1add",
       "replacements": 2,
-      "source_digest": "sha256:450394ee003e9599b6cd5f0b11b45e8dabf9fae8be7ec6d2c56e1e5f4cde6933"
+      "source_digest": "sha256:7be788ee3afbe35626498196b4bb1d85360aa0e10202225059f53a3d890badb8"
     },
     {
       "path": "domains/web/AGENTS.md",

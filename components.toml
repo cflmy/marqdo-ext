@@ -192,12 +192,13 @@ release = "optional"
 id = "foreign"
 path = "foreign"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "外联高级封装：任务校验、顺序批量、结果整理与错误指引"
 requires = ["cli"]
-checks_with = []
+checks_with = ["std-data"]
 release = "optional"
+entry = "scripts/ci.sh"
 
 [[component]]
 id = "datetime"

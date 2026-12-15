@@ -19,11 +19,11 @@ bash --version
 
 ```bash
 set -euo pipefail
-git --version
+printf 'bash-ok\n'
 ```
 
 ```markdown
-**结果 = foreign_tools.运行(ref("#git-版本"), None)**
+**结果 = foreign_tools.运行(ref("#bash-文本"), None)**
 ```
 
 ## @knowledge 类型化调用
@@ -38,9 +38,10 @@ printf '%s' '{"type":"int","decimal":"7"}'
 
 ## @knowledge 环境与授权
 
-子进程环境默认清空，仅保留 `PATH` 与显式授权变量；需要 `HOME`、`GH_CONFIG_DIR`
-等变量时由维护者按名称授权并确认不会泄漏秘密。程序必须由
-`--allow-process bash` 一类精确授权放行。
+Foreign 清空子进程环境；普通 Provider 恢复 `PATH`，固定环境只使用验证过的程序目录。
+`--allow-env NAME` 不会把变量注入 Foreign；需要额外环境变量或 argv 的独立程序走
+`process.*` 并逐项授权。Foreign 内核由 `--allow-foreign` 放行；`--allow-process`
+只用于独立程序资源，不能代替 Foreign 授权。
 
 ## @knowledge 常见失败
 

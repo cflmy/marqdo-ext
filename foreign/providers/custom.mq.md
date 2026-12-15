@@ -34,6 +34,10 @@ marqdo call 文档.mq.md main --kernel ./julia.kernel.json --allow-foreign
 外部 Provider 收到私有脚本路径作为 argv[1]；`foreign.call` 要求它把唯一 wire 值写到
 stdout。需要包装器时，包装器本身是入口并纳入 digest。
 
+正反例要求：不传 `--kernel` 时自定义标签报 `kernel.unavailable`；语言标签与内置
+Provider 重复、摘要被篡改或固定环境失配时在注册/执行前拒绝；没有 `--allow-foreign`
+时即使描述文件合法也不会启动 Provider。
+
 ## @knowledge 固定环境
 
 需要固定解释器版本或虚拟环境时，在 Descriptor 中声明绝对 `environment_dir` 与

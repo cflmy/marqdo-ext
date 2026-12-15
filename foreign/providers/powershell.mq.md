@@ -20,9 +20,7 @@ CLI 把 PowerShell 7 与 Windows PowerShell 5.1 视为不同 Provider：
 ## @knowledge 示例
 
 ```powershell
-$ErrorActionPreference = 'Stop'
-git --version
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+Write-Output 'powershell-ok'
 ```
 
 ```markdown

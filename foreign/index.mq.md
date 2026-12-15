@@ -3,6 +3,7 @@ import:
   validate: "./lib/validate.mq.md"
   batch: "./lib/batch.mq.md"
   guidance: "./lib/guidance.mq.md"
+  replay: "./lib/replay.mq.md"
 ---
 
 # @exec foreign
@@ -50,6 +51,18 @@ status，不静默丢弃。结构无效时在执行前失败。
 
 `return batch.批量运行(任务)`
 
+## 逐项调用
+
+`params(代码, 输入列表)`
+
+用同一段代码按输入顺序逐个执行 foreign.call，全部成功返回 {ok:true,
+value:结果列表}；空列表返回空结果。结构不合法时在执行前返回
+{ok:false, code:"foreign.invalid_task", index, message}。任一项的原生 CLI 错误
+（如 foreign.failure、resource.exhausted、kernel.unavailable）会立即中止并
+保留前序副作用，不返回部分列表；本函数不并发，也不收集全部失败。
+
+`return batch.逐项调用(代码, 输入列表)`
+
 ## 整理结果
 
 `params(结果)`
@@ -92,6 +105,125 @@ status，不静默丢弃。结构无效时在执行前失败。
 `end`
 
 `return {count: 长度(结果), succeeded: 成功, failed: 失败, timed_out: 超时, results: 结果}`
+
+## 去尾换行
+
+`params(文本)`
+
+复现旧 run 的成功文本语义：仅移除末尾一个 LF，或末尾紧邻的 CRLF；不删除其他
+空白，也不删除单独的 CR。只接受 Text；其他类型在原语检查处报 runtime.type，
+不启动外部进程。
+
+**点 = text.codepoints(文本)**
+
+**总长 = 长度(点)**
+
+`if 总长 == 0`
+
+`return 文本`
+
+`end`
+
+**终点 = 总长**
+
+`if 点[总长 - 1] == 10`
+
+**终点 = 总长 - 1**
+
+`if 总长 >= 2 and 点[总长 - 2] == 13`
+
+**终点 = 总长 - 2**
+
+`end`
+
+`end`
+
+**结果 = ""**
+
+**下标 = 0**
+
+`while 下标 < 终点`
+
+**结果 = 结果 + text.from_codepoint(点[下标])**
+
+**下标 = 下标 + 1**
+
+`end`
+
+`return 结果`
+
+## 按行
+
+`params(文本)`
+
+按旧 invoke 输出 lines 的语义拆行：LF 与 CRLF 是行终止符，末尾的一个终止符不产生额外
+空行，连续终止符保留空行，空文本返回空列表，单独的 CR 不是终止符。只接受 Text；
+其他类型在原语检查处报 runtime.type，不启动外部进程。
+
+**点 = text.codepoints(文本)**
+
+**总长 = 长度(点)**
+
+**行 = []**
+
+**当前 = ""**
+
+**下标 = 0**
+
+`while 下标 < 总长`
+
+**码点 = 点[下标]**
+
+`if 码点 == 13 and 下标 + 1 < 总长 and 点[下标 + 1] == 10`
+
+**行 = list.append(行, 当前)**
+
+**当前 = ""**
+
+**下标 = 下标 + 2**
+
+`else`
+
+`if 码点 == 10`
+
+**行 = list.append(行, 当前)**
+
+**当前 = ""**
+
+**下标 = 下标 + 1**
+
+`else`
+
+**当前 = 当前 + text.from_codepoint(码点)**
+
+**下标 = 下标 + 1**
+
+`end`
+
+`end`
+
+`end`
+
+`if 当前 != "" or (总长 > 0 and 点[总长 - 1] != 10)`
+
+**行 = list.append(行, 当前)**
+
+`end`
+
+`return 行`
+
+## 比较记录
+
+`params(期望, 观察)`
+
+比较两个已经脱敏的 List 记录，返回旧 replay_check 形状的 {ok, index, expected,
+observed}。它不采集当前 Observation，也不重放外部操作；列表长度不同时，缺失位置
+也计为差异。两侧不是 List 时不做长度、索引或相等性比较，返回可恢复失败
+{ok:false, code:"foreign.invalid_comparison", index:-1, message, details}；正常内容
+不同返回 ok:false 且 index 为有效位置。只验证两侧为 List，不验证旧 oracle journal
+记录结构，不把纯列表比较声称为完整 journal 校验。
+
+`return replay.比较记录(期望, 观察)`
 
 ## 错误指引
 

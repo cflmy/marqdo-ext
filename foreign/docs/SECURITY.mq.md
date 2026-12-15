@@ -16,9 +16,11 @@ Foreign 子进程以宿主用户权限运行。它可以读写该用户可访问
 
 ## @knowledge 环境与秘密
 
-子进程环境默认清空，仅保留 `PATH` 与显式授权的变量。不要把 token、密码或私钥写入
-文稿、命令行、结果字段、日志或 Observation。需要凭据时通过部署环境与现行
-`--allow-env NAME` 机制注入；扩展包不另造秘密管理系统。
+Foreign 清空子进程环境。普通 Provider 恢复宿主 `PATH`，固定环境使用受验证的程序目录
+并设置 `MARQDO_FOREIGN_ENV`。Windows 还可保留系统启动所需的变量。
+`--allow-env NAME` 不会把该变量注入 Foreign。独立程序通过进程资源的 `env_names`
+逐项申请并核对授权，见[迁移指南](MIGRATION.md)。不要把 token、密码或私钥写入
+文稿、命令行、结果字段、日志或 Observation。
 
 ## @knowledge 可信输入
 
@@ -28,5 +30,6 @@ Foreign 子进程以宿主用户权限运行。它可以读写该用户可访问
 
 ## @knowledge 预算
 
-时间、输出、并发任务和进程数均由宿主检查。文档不能自行放宽预算；超时必须保留
-`resource.exhausted`，取消本地等待不等于取消远程任务。
+文档不能自行放宽宿主预算。Foreign 执行超时时，`run` 保留 `status="timed_out"`，
+`call` 报 `resource.exhausted`。输出超限两者都报 `resource.exhausted`。
+进程任务的等待超时只结束等待，任务仍可运行。

@@ -31,6 +31,24 @@
 
 `end`
 
+`if 代码 == "foreign.invalid_task"`
+
+`return {ok: true, value: {code: 代码, reason: "任务列表或逐项调用的结构不合法，尚未启动外部进程。", next: "按返回的 index 修正为 {code: ref(\"#代码块\"), input: 值}；缺省 input 会在校验后统一为 None。"}}`
+
+`end`
+
+`if 代码 == "host.error"`
+
+`return {ok: true, value: {code: 代码, reason: "宿主无法启动外部进程或读写其管道。", next: "核对解释器可执行文件、权限、临时目录与系统资源；保留原始 message，修复后按任务重新核对副作用再执行。"}}`
+
+`end`
+
+`if 代码 == "foreign.invalid_comparison"`
+
+`return {ok: true, value: {code: 代码, reason: "比较记录的两侧不是 List，非法输入未参与比较。", next: "把两侧都构造为调用方已脱敏的 List；正常内容不同会返回 ok:false 且 index>=0，不要把它当成输入类型错误。本函数不验证旧 oracle journal 的完整结构。"}}`
+
+`end`
+
 `return {ok: false, code: "foreign.unknown_error", message: "未收录的错误码；保留原始错误码与 stderr，不要猜测修复方式。"}`
 
 ## 错误指引

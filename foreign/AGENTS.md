@@ -16,6 +16,10 @@
   `docs/adr/0078-bounded-process-supervision-and-tasks.md`。
 - 本仓公开入口：`index.mq.md`；实现分模块在 `lib/`。
 
+## 知识文档查找
+
+先用 `marqdo knowledge query "Foreign 外联库迁移对照表" --exact --slice document` 查找[迁移指南](docs/MIGRATION.md)，再按来源核对当前入口、实现与正反例。查其他知识用对应术语替换查询词。生态工作区在根目录按根 `docs/KNOWLEDGE-INDEX.md` 编译、检查、重查。独立 checkout 可在本仓运行 `marqdo knowledge compile . --exclude 'examples/**' --exclude 'tests/**'` 和 `marqdo knowledge check .`，示例与测试由临时消费者装配。不要提交 `.marqdo/`。
+
 ## 必做 / 禁止
 
 | 必做 | 禁止 |

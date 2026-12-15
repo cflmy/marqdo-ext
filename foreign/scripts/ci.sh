@@ -4,6 +4,11 @@
 set -eu
 : "${MARQDO_BIN:?set MARQDO_BIN to the verified marqdo executable}"
 : "${MARQDO_STDLIB_DIR:?set MARQDO_STDLIB_DIR to the installed Bundle}"
+PYTHON=${PYTHON:-python3}
+if ! command -v "$PYTHON" >/dev/null 2>&1; then
+  echo "missing prerequisite: Python 3 for the acceptance runner; set PYTHON or install python3" >&2
+  exit 2
+fi
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$ROOT"
@@ -18,7 +23,7 @@ echo "== static document check =="
 "$MARQDO_BIN" check index.mq.md
 
 echo "== runner syntax =="
-python3 -m py_compile scripts/run_cases.py
+"$PYTHON" -c 'from pathlib import Path; compile(Path("scripts/run_cases.py").read_text(encoding="utf-8"), "scripts/run_cases.py", "exec")'
 
 echo "== independent acceptance =="
-python3 scripts/run_cases.py
+"$PYTHON" scripts/run_cases.py

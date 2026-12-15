@@ -5,19 +5,18 @@ import:
 
 # @exec bash-run
 
-## @knowledge Git 版本
+## @knowledge bash 输出
 
 ```bash
-set -euo pipefail
-git --version
+printf 'bash-ok\n'
 ```
 
 ## main
 
 `params()`
 
-在已授权的 Bash Provider 中读取 Git 版本；该操作不下载软件，也不修改仓库。
+在已授权的 Bash Provider 中读取标准输出；该操作不下载软件，也不修改文件。
 
-**结果 = foreign_tools.运行(ref("#git-版本"), None)**
+**结果 = foreign_tools.运行(ref("#bash-输出"), None)**
 
 `return 结果`
