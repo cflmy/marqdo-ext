@@ -78,7 +78,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: cflmy/marqdo
-          ref: 74a974d0c06dd7a926c9d284c74fbb31c58355d3
+          ref: c3169234d0d08dd6fc901589964f58a97ee24ca5
           path: .contract
           persist-credentials: false
       - name: Verify public source map
@@ -242,7 +242,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: cflmy/marqdo
-          ref: 74a974d0c06dd7a926c9d284c74fbb31c58355d3
+          ref: c3169234d0d08dd6fc901589964f58a97ee24ca5
           path: .contract
           persist-credentials: false
       - name: Set up Rust toolchain
@@ -286,7 +286,7 @@ jobs:
     if: always() && inputs.publish && needs.validate.result == 'success' && needs.build.result == 'success' && (needs.build_platforms.result == 'success' || needs.build_platforms.result == 'skipped')
     permissions:
       contents: write
-    uses: cflmy/marqdo/.github/workflows/release.yml@74a974d0c06dd7a926c9d284c74fbb31c58355d3
+    uses: cflmy/marqdo/.github/workflows/release.yml@c3169234d0d08dd6fc901589964f58a97ee24ca5
     with:
       tag: ${{ needs.validate.outputs.tag }}
       version: ${{ inputs.version }}
