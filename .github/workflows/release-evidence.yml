@@ -28,9 +28,9 @@ jobs:
     permissions:
       contents: write
       actions: read
-    uses: cflmy/marqdo/.github/workflows/release-evidence.yml@b48937099c7cd8deeee016a7f76e2211cd55664f
+    uses: cflmy/marqdo/.github/workflows/release-evidence.yml@dd38de464a786e077b4107e655b8b5c3f7b9ef37
     with:
-      root_ref: b48937099c7cd8deeee016a7f76e2211cd55664f
+      root_ref: dd38de464a786e077b4107e655b8b5c3f7b9ef37
       tag: ${{ inputs.tag }}
       source_sha: ${{ inputs.source_sha }}
       run_id: ${{ inputs.run_id }}
