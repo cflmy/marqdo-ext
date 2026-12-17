@@ -38,12 +38,13 @@ release = "optional"
 id = "http"
 path = "http"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "HTTP、URL、SSE 与报文生命周期"
-requires = ["cli", "std-net", "std-text", "std-encoding"]
+requires = ["cli", "std-text"]
 checks_with = []
 release = "optional"
+entry = "scripts/test.sh"
 
 [[component]]
 id = "websocket"
@@ -159,12 +160,13 @@ release = "optional"
 id = "archive"
 path = "archive"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "压缩、安全归档和解包"
 requires = ["cli", "std-text", "std-fs"]
 checks_with = []
 release = "optional"
+entry = "scripts/test.sh"
 
 [[component]]
 id = "engineering"
@@ -181,12 +183,13 @@ release = "optional"
 id = "regex"
 path = "regex"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "正则匹配、捕获、扫描和替换"
 requires = ["cli", "std-text"]
 checks_with = []
 release = "optional"
+entry = "scripts/test.sh"
 
 [[component]]
 id = "foreign"
