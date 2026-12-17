@@ -5,35 +5,35 @@
 id = "math"
 path = "math"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "数值算法、统计、符号数学及绘图"
-requires = ["cli", "std-core", "std-collections", "std-text"]
+requires = ["cli"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "linalg"
 path = "linalg"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "复数、矩阵、分解及数值线性代数"
-requires = ["cli", "math"]
+requires = ["cli"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "quantum"
 path = "quantum"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "量子电路、态向量、采样与模拟"
-requires = ["cli", "linalg"]
+requires = ["cli"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "http"
 path = "http"
@@ -50,112 +50,112 @@ entry = "scripts/test.sh"
 id = "websocket"
 path = "websocket"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "WebSocket 握手、帧与连接语义"
-requires = ["cli", "http"]
+requires = ["cli", "std-text"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "ai"
 path = "ai"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "模型协议、流式输出与工具调用数据"
-requires = ["cli", "http", "std-data"]
-checks_with = []
+requires = ["cli", "std-data", "std-text"]
+checks_with = ["http"]
 release = "optional"
-
+entry = "scripts/ci.sh"
 [[component]]
 id = "mcp"
 path = "mcp"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "MCP 协议、传输、发现和调用"
-requires = ["cli", "http", "std-system"]
+requires = ["cli", "std-data"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "crypto"
 path = "crypto"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "成熟密码学实现的封装"
-requires = ["cli", "std-encoding"]
+requires = ["cli", "std-text"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "database"
 path = "database"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "SQL 参数绑定、事务和驱动连接"
-requires = ["cli", "std-data"]
+requires = ["cli"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "storage"
 path = "storage"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "本地和对象存储接口"
 requires = ["cli", "std-fs"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "cache"
 path = "cache"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "TTL、缓存和失效"
-requires = ["cli", "std-system"]
+requires = ["cli"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "security"
 path = "security"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "应用身份、会话及权限模型"
-requires = ["cli", "crypto", "http"]
+requires = ["cli"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "browser"
 path = "browser"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "浏览器宿主、WASM 适配、DOM 和事件"
 requires = ["cli"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "document"
 path = "document"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "Markdown 结构与显式文档编辑"
-requires = ["cli", "std-fs", "std-text"]
+requires = ["cli", "std-text"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "archive"
 path = "archive"
@@ -172,13 +172,13 @@ entry = "scripts/test.sh"
 id = "engineering"
 path = "engineering"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "工程操作、文件补丁与产物"
-requires = ["cli", "document", "archive"]
+requires = ["cli", "std-fs", "std-text"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "regex"
 path = "regex"
@@ -207,13 +207,13 @@ entry = "scripts/ci.sh"
 id = "datetime"
 path = "datetime"
 kind = "extension"
-state = "planned"
+state = "active"
 owner = "cflmy"
 scope = "IANA 时区、DST 和高级日历"
-requires = ["cli", "std-system"]
+requires = ["cli"]
 checks_with = []
 release = "optional"
-
+entry = "scripts/test.sh"
 [[component]]
 id = "web-design"
 path = "web-design"

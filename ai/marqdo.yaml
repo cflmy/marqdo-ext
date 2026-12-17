@@ -11,5 +11,4 @@ project:
 # TLS/TCP 属于 CLI 通用资源能力（`resource.open`），不是本包实现。
 dependencies:
   http:
-    git: https://github.com/cflmy/marqdo-ext/tree/main/http
-    rev: a689a9c2e08dcb36b5fb0357f7454b23c7d0cd9c
+    path: ./vendor/http

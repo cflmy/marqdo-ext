@@ -1,14 +1,15 @@
 # marqdo-ext-websocket
 
-本仓负责WebSocket 握手、帧与连接语义。当前状态为 `planned`。
+本仓负责RFC 6455 SHA-1/Base64 接受头计算、握手报文校验、掩码帧编解码与关闭帧构造（显式 Package，不进入默认 Stdlib Bundle）。当前状态为 `active`。
 
-## 首项任务
+## 入口与结构
 
-交付基于 HTTP 与网络流的 WebSocket 握手、帧和连接生命周期。
+- `marqdo.yaml` / `index.mq.md`：显式 Package 清单与唯一公开模块入口（消费者经 `@websocket` 导入）。
+- `tests/`：独立验收用的 `.mq.md` 消费者测试与 `tests/cases/*.json` 断言。
+- `scripts/test.sh`：独立 CI/验收入口，显式接收 `MARQDO_BIN` 与 `MARQDO_STDLIB_DIR`，在临时消费者项目中执行 `marqdo lock` 与真实运行断言（含不兼容版本范围拒绝负例）。
 
-## 目录
+## 依赖与平台
 
-- [modules/](modules/README.md) 存放对外发布的模块源码。
-- [tests/](tests/README.md) 存放独立验收用的输入和断言。
+- 运行时要求：`marqdo >=3.1.1-beta.2,<4.0.0`；直接标准库导入：std:text/utf8；无私网依赖，跨平台可复现。
 
-[生态迁移台账](https://github.com/cflmy/marqdo/blob/main/docs/MIGRATION.md) · [开发流程](https://github.com/cflmy/marqdo/blob/main/docs/DEVELOPMENT.md)
+[仓库规范](https://github.com/cflmy/marqdo/blob/main/docs/REPOSITORY-CONVENTIONS.md) · [开发流程](https://github.com/cflmy/marqdo/blob/main/docs/DEVELOPMENT.md#智能体领取与交付工单)
