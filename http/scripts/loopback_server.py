@@ -69,16 +69,41 @@ def main() -> int:
             with conn:
                 request = read_request(conn)
                 records.append(request)
-                body, status, reason = RESPONSES.get(
-                    request["path"], ("unknown", 404, "Not Found")
-                )
-                payload = body.encode("utf-8")
-                response = (
-                    f"HTTP/1.1 {status} {reason}\r\n"
-                    "Content-Type: text/plain; charset=utf-8\r\n"
-                    f"Content-Length: {len(payload)}\r\n"
-                    "Connection: close\r\n\r\n"
-                ).encode("utf-8") + payload
+                if request["path"] == "/bin":
+                    payload = bytes([0, 255, 128])
+                    response = (
+                        "HTTP/1.1 200 OK\r\n"
+                        "Content-Type: application/octet-stream\r\n"
+                        f"Content-Length: {len(payload)}\r\n"
+                        "Connection: close\r\n\r\n"
+                    ).encode("utf-8") + payload
+                elif request["path"] == "/truncated":
+                    response = (
+                        "HTTP/1.1 200 OK\r\n"
+                        "Content-Type: application/octet-stream\r\n"
+                        "Content-Length: 10\r\n"
+                        "Connection: close\r\n\r\n"
+                        "abc"
+                    ).encode("utf-8")
+                elif request["path"] == "/fail":
+                    response = (
+                        "HTTP/1.1 500 Internal Server Error\r\n"
+                        "Content-Type: text/plain\r\n"
+                        "Content-Length: 3\r\n"
+                        "Connection: close\r\n\r\n"
+                        "err"
+                    ).encode("utf-8")
+                else:
+                    body, status, reason = RESPONSES.get(
+                        request["path"], ("unknown", 404, "Not Found")
+                    )
+                    payload = body.encode("utf-8")
+                    response = (
+                        f"HTTP/1.1 {status} {reason}\r\n"
+                        "Content-Type: text/plain; charset=utf-8\r\n"
+                        f"Content-Length: {len(payload)}\r\n"
+                        "Connection: close\r\n\r\n"
+                    ).encode("utf-8") + payload
                 conn.sendall(response)
     finally:
         server.close()

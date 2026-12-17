@@ -1,0 +1,300 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "http-protocols",
+  "file": "http-protocols.mq.md",
+  "dep_alias": "http",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "bad_port": {
+        "type": "text",
+        "value": "http.invalid_port"
+      },
+      "bad_space": {
+        "type": "text",
+        "value": "http.invalid_url"
+      },
+      "c_bad": {
+        "type": "text",
+        "value": "http.invalid_cookie"
+      },
+      "c_req": {
+        "items": [
+          {
+            "entries": {
+              "name": {
+                "type": "text",
+                "value": "session"
+              },
+              "value": {
+                "type": "text",
+                "value": "abc123"
+              }
+            },
+            "type": "map"
+          },
+          {
+            "entries": {
+              "name": {
+                "type": "text",
+                "value": "theme"
+              },
+              "value": {
+                "type": "text",
+                "value": "dark"
+              }
+            },
+            "type": "map"
+          }
+        ],
+        "type": "list"
+      },
+      "c_resp": {
+        "items": [
+          {
+            "entries": {
+              "http_only": {
+                "type": "bool",
+                "value": true
+              },
+              "name": {
+                "type": "text",
+                "value": "id"
+              },
+              "path": {
+                "type": "text",
+                "value": "/"
+              },
+              "same_site": {
+                "type": "text",
+                "value": "Lax"
+              },
+              "secure": {
+                "type": "bool",
+                "value": true
+              },
+              "value": {
+                "type": "text",
+                "value": "42"
+              }
+            },
+            "type": "map"
+          },
+          {
+            "entries": {
+              "http_only": {
+                "type": "bool",
+                "value": false
+              },
+              "max_age": {
+                "decimal": "3600",
+                "type": "int"
+              },
+              "name": {
+                "type": "text",
+                "value": "theme"
+              },
+              "secure": {
+                "type": "bool",
+                "value": false
+              },
+              "value": {
+                "type": "text",
+                "value": "light"
+              }
+            },
+            "type": "map"
+          }
+        ],
+        "type": "list"
+      },
+      "mp": {
+        "items": [
+          {
+            "entries": {
+              "content_type": {
+                "type": "none"
+              },
+              "filename": {
+                "type": "none"
+              },
+              "name": {
+                "type": "text",
+                "value": "title"
+              },
+              "value": {
+                "type": "text",
+                "value": "Hello"
+              }
+            },
+            "type": "map"
+          },
+          {
+            "entries": {
+              "content_type": {
+                "type": "text",
+                "value": "text/plain"
+              },
+              "filename": {
+                "type": "text",
+                "value": "a.txt"
+              },
+              "name": {
+                "type": "text",
+                "value": "file"
+              },
+              "value": {
+                "type": "text",
+                "value": "file body"
+              }
+            },
+            "type": "map"
+          }
+        ],
+        "type": "list"
+      },
+      "mp_bad": {
+        "type": "text",
+        "value": "http.invalid_multipart"
+      },
+      "q1": {
+        "entries": {
+          "a": {
+            "items": [
+              {
+                "type": "text",
+                "value": "1"
+              },
+              {
+                "type": "text",
+                "value": "2"
+              }
+            ],
+            "type": "list"
+          },
+          "b": {
+            "type": "text",
+            "value": "hi x"
+          }
+        },
+        "type": "map"
+      },
+      "q1_str": {
+        "type": "text",
+        "value": "a=1&a=2&b=hi%20x"
+      },
+      "q_bad": {
+        "type": "text",
+        "value": "http.invalid_percent"
+      },
+      "sse": {
+        "items": [
+          {
+            "entries": {
+              "data": {
+                "type": "text",
+                "value": "line1\nline2"
+              },
+              "event": {
+                "type": "text",
+                "value": "update"
+              },
+              "id": {
+                "type": "text",
+                "value": "7"
+              },
+              "retry": {
+                "decimal": "1500",
+                "type": "int"
+              }
+            },
+            "type": "map"
+          },
+          {
+            "entries": {
+              "data": {
+                "type": "text",
+                "value": "plain"
+              },
+              "event": {
+                "type": "text",
+                "value": "message"
+              },
+              "id": {
+                "type": "none"
+              },
+              "retry": {
+                "type": "none"
+              }
+            },
+            "type": "map"
+          }
+        ],
+        "type": "list"
+      },
+      "url1": {
+        "entries": {
+          "fragment": {
+            "type": "text",
+            "value": "frag"
+          },
+          "host": {
+            "type": "text",
+            "value": "example.com"
+          },
+          "path": {
+            "type": "text",
+            "value": "/a/b"
+          },
+          "port": {
+            "decimal": "8443",
+            "type": "int"
+          },
+          "query": {
+            "type": "text",
+            "value": "x=1&y=2"
+          },
+          "scheme": {
+            "type": "text",
+            "value": "https"
+          }
+        },
+        "type": "map"
+      },
+      "url_ipv6": {
+        "entries": {
+          "fragment": {
+            "type": "text",
+            "value": ""
+          },
+          "host": {
+            "type": "text",
+            "value": "[::1]"
+          },
+          "path": {
+            "type": "text",
+            "value": "/ping"
+          },
+          "port": {
+            "decimal": "8080",
+            "type": "int"
+          },
+          "query": {
+            "type": "text",
+            "value": ""
+          },
+          "scheme": {
+            "type": "text",
+            "value": "http"
+          }
+        },
+        "type": "map"
+      }
+    },
+    "type": "map"
+  }
+}

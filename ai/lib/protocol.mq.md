@@ -219,6 +219,18 @@ import:
 
 `params(配置, 上下文, 输入, 契约, 限制)`
 
+`return 构造请求体(配置, 上下文, 输入, 契约, 限制, false)`
+
+## 流式请求体
+
+`params(配置, 上下文, 输入, 契约, 限制)`
+
+`return 构造请求体(配置, 上下文, 输入, 契约, 限制, true)`
+
+## 构造请求体
+
+`params(配置, 上下文, 输入, 契约, 限制, 启用流式)`
+
 构造 OpenAI-compatible Chat Completions 请求体 JSON 文本，并执行输入侧预算检查。
 
 **指令 = 指令文本(契约)**
@@ -241,7 +253,7 @@ import:
 `end`
 **消息 = [{"role": "system", "content": 指令}, {"role": "user", "content": 用户}]**
 
-**请求 = {"model": map.get(配置, "model"), "messages": 消息, "stream": false}**
+**请求 = {"model": map.get(配置, "model"), "messages": 消息, "stream": 启用流式}**
 
 `if map.has(限制, "temperature")`
 
@@ -268,11 +280,28 @@ import:
 
 `params(配置, 体字节, 凭证)`
 
+`return 组装HTTP请求(配置, 体字节, 凭证, false)`
+
+## 组装流式请求
+
+`params(配置, 体字节, 凭证)`
+
+`return 组装HTTP请求(配置, 体字节, 凭证, true)`
+
+## 组装HTTP请求
+
+`params(配置, 体字节, 凭证, 启用流式)`
+
 **头部 = [["Host", 主机头(map.get(配置, "endpoint"), map.get(配置, "transport"))]]**
 
 `if 凭证 != ""`
 
 **头部 = list.append(头部, ["Authorization", "Bearer " + 凭证])**
+
+`end`
+`if 启用流式`
+
+**头部 = list.append(头部, ["Accept", "text/event-stream"])**
 
 `end`
 **头部 = list.append(头部, ["Content-Type", "application/json"])**

@@ -41,4 +41,10 @@ import:
 
 `end`
 
-`return [响应.状态, 响应.原因, 响应.头["Content-Type"], 响应.体, 请求, 响应字节.value.status, 正文.value, 请求文本.value, 次数, 末长度, 末文本]`
+**错误响应 = http.解析响应字节(http.文本字节("HTTP/1.1 200 OK\r\nContent-Type: text/plain"))**
+
+**坏分块 = http.解析响应字节(http.文本字节("HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n5\r\nab"))**
+
+**错误文本 = http.解析响应("HTTP/1.1 200 OK\r\n")**
+
+`return [响应.状态, 响应.原因, 响应.头["Content-Type"], 响应.体, 请求, 响应字节.value.status, 正文.value, 请求文本.value, 次数, 末长度, 末文本, 错误响应.ok, 错误响应.code, 坏分块.ok, 坏分块.code, 错误文本.状态]`

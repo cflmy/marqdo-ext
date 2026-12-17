@@ -53,6 +53,26 @@
       {
         "type": "text",
         "value": "POST /v1/chat HTTP/1.1\r\nHost: example.test\r\nAuthorization: Bearer x\r\nContent-Type: application/json\r\nContent-Length: 2\r\nConnection: close\r\nAccept: application/json\r\n\r\n{}"
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "text",
+        "value": "http.invalid"
+      },
+      {
+        "type": "bool",
+        "value": false
+      },
+      {
+        "type": "text",
+        "value": "http.chunked"
+      },
+      {
+        "type": "int",
+        "decimal": "0"
       }
     ],
     "type": "list"

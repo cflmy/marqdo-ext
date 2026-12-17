@@ -1,0 +1,158 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "regex-ops",
+  "file": "regex-ops.mq.md",
+  "dep_alias": "regex",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "全部": {
+        "items": [
+          {
+            "type": "text",
+            "value": "1"
+          },
+          {
+            "type": "text",
+            "value": "22"
+          },
+          {
+            "type": "text",
+            "value": "333"
+          }
+        ],
+        "type": "list"
+      },
+      "全部替换": {
+        "type": "text",
+        "value": "a-b-c"
+      },
+      "分割1": {
+        "items": [
+          {
+            "type": "text",
+            "value": "a"
+          },
+          {
+            "type": "text",
+            "value": "b"
+          },
+          {
+            "type": "text",
+            "value": "c"
+          }
+        ],
+        "type": "list"
+      },
+      "无匹配": {
+        "type": "bool",
+        "value": false
+      },
+      "是否匹配": {
+        "type": "bool",
+        "value": true
+      },
+      "空推进分割": {
+        "items": [
+          {
+            "type": "text",
+            "value": ""
+          },
+          {
+            "type": "text",
+            "value": "b"
+          },
+          {
+            "type": "text",
+            "value": ""
+          }
+        ],
+        "type": "list"
+      },
+      "空推进替换": {
+        "type": "text",
+        "value": "XbX"
+      },
+      "空推进查找": {
+        "items": [
+          {
+            "type": "text",
+            "value": "a"
+          },
+          {
+            "type": "text",
+            "value": ""
+          },
+          {
+            "type": "text",
+            "value": ""
+          }
+        ],
+        "type": "list"
+      },
+      "限次分割": {
+        "items": [
+          {
+            "type": "text",
+            "value": "a"
+          },
+          {
+            "type": "text",
+            "value": "b"
+          },
+          {
+            "type": "text",
+            "value": "c d"
+          }
+        ],
+        "type": "list"
+      },
+      "限次替换": {
+        "type": "text",
+        "value": "aXbXc3"
+      },
+      "零次替换": {
+        "type": "text",
+        "value": "a1b2"
+      },
+      "非法模式码": {
+        "type": "text",
+        "value": "regex.invalid"
+      },
+      "非法次数码": {
+        "type": "text",
+        "value": "regex.invalid_count"
+      },
+      "非法零次码": {
+        "type": "text",
+        "value": "regex.invalid"
+      },
+      "首个": {
+        "entries": {
+          "matched": {
+            "type": "bool",
+            "value": true
+          },
+          "start": {
+            "decimal": "2",
+            "type": "int"
+          },
+          "stop": {
+            "decimal": "4",
+            "type": "int"
+          },
+          "text": {
+            "type": "text",
+            "value": "12"
+          }
+        },
+        "type": "map"
+      }
+    },
+    "type": "map"
+  }
+}

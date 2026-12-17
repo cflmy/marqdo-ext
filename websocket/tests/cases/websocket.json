@@ -1,0 +1,56 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "websocket",
+  "file": "websocket.mq.md",
+  "dep_alias": "websocket",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "关因": {
+        "type": "text",
+        "value": "bye"
+      },
+      "关码": {
+        "decimal": "1000",
+        "type": "int"
+      },
+      "截断码": {
+        "type": "text",
+        "value": "ws.truncated_frame"
+      },
+      "接受": {
+        "type": "text",
+        "value": "s3pPLMBiTxaQ9kYGzzhZRbK+xOo="
+      },
+      "握手含版本": {
+        "type": "bool",
+        "value": true
+      },
+      "握手通过": {
+        "type": "bool",
+        "value": true
+      },
+      "文本掩码": {
+        "type": "bool",
+        "value": true
+      },
+      "文本解回": {
+        "type": "text",
+        "value": "hello"
+      },
+      "错钥码": {
+        "type": "text",
+        "value": "ws.invalid_accept"
+      },
+      "非101码": {
+        "type": "text",
+        "value": "ws.handshake_rejected"
+      }
+    },
+    "type": "map"
+  }
+}

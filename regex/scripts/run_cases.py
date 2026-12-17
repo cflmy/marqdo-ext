@@ -23,6 +23,9 @@ REPO = Path(__file__).resolve().parents[1]
 CASES = REPO / "tests" / "cases"
 SCHEMA = "marqdo.package-test-case"
 SCHEMA_VERSION = 1
+MARQDO_RANGE = ">=3.1.1-beta.2,<4.0.0"
+# The former beta constraint also admits stable 3.x, so use a disjoint range.
+INCOMPATIBLE_RANGE = "<3.0.0"
 
 
 class CaseError(Exception):
@@ -54,16 +57,44 @@ def channel_text(events, channel):
     return b"".join(parts).decode()
 
 
-def consumer_manifest(alias: str) -> str:
+def consumer_manifest(alias: str, marqdo_range: str) -> str:
     return (
         "project:\n"
         "  name: package-test-consumer\n"
         "  version: 0.0.0\n"
-        '  marqdo: ">=3.0.0-beta.1,<4.0.0"\n'
+        f'  marqdo: "{marqdo_range}"\n'
         "dependencies:\n"
         f"  {alias}:\n"
         f"    path: ./deps/{alias}\n"
     )
+
+
+def prepare_consumer(consumer: Path, alias: str, requirement: str) -> None:
+    package = consumer / "deps" / alias
+    package.mkdir(parents=True)
+    for filename in ("marqdo.yaml", "index.mq.md"):
+        shutil.copy2(REPO / filename, package / filename)
+    (consumer / "marqdo.yaml").write_text(consumer_manifest(alias, requirement), encoding="utf-8")
+
+
+def check_incompatible_range_lock(binary: str, bundle: Path) -> None:
+    env = dict(os.environ, MARQDO_STDLIB_DIR=str(bundle))
+    with tempfile.TemporaryDirectory(prefix="mq-package-lock-") as tmp:
+        consumer = Path(tmp) / "consumer"
+        prepare_consumer(consumer, "package", INCOMPATIBLE_RANGE)
+        lock = subprocess.run(
+            [binary, "lock"], cwd=consumer, env=env, capture_output=True
+        )
+        stderr = lock.stderr.decode(errors="replace")
+        if lock.returncode == 0:
+            raise CaseError("incompatible range: marqdo lock unexpectedly succeeded")
+        if "package.marqdo_incompatible" not in stderr:
+            raise CaseError(
+                "incompatible range: marqdo lock failed without "
+                f"package.marqdo_incompatible: {stderr}"
+            )
+        if (consumer / "marqdo.lock").exists():
+            raise CaseError("incompatible range: marqdo lock left marqdo.lock")
 
 
 def run_case(case: dict, binary: str, bundle: Path) -> None:
@@ -78,11 +109,7 @@ def run_case(case: dict, binary: str, bundle: Path) -> None:
         raise CaseError(f"{name}: missing test source {source}")
     with tempfile.TemporaryDirectory(prefix="mq-package-test-") as tmp:
         consumer = Path(tmp) / "consumer"
-        package = consumer / "deps" / alias
-        package.mkdir(parents=True)
-        shutil.copy2(REPO / "marqdo.yaml", package / "marqdo.yaml")
-        shutil.copy2(REPO / "index.mq.md", package / "index.mq.md")
-        (consumer / "marqdo.yaml").write_text(consumer_manifest(alias))
+        prepare_consumer(consumer, alias, MARQDO_RANGE)
         (consumer / "tests").mkdir()
         shutil.copy2(source, consumer / "tests" / case["file"])
         lock = subprocess.run([binary, "lock"], cwd=consumer, env=env, capture_output=True)
@@ -129,6 +156,13 @@ def main() -> int:
         return 2
     failures = 0
     ran = 0
+    try:
+        check_incompatible_range_lock(binary, bundle)
+        print("PASS incompatible-range-lock-rejected")
+    except CaseError as error:
+        print(f"FAIL {error}", file=sys.stderr)
+        failures += 1
+    ran += 1
     for path in paths:
         case = json.loads(path.read_text())
         if case.get("schema") != SCHEMA or case.get("schema_version") != SCHEMA_VERSION:

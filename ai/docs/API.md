@@ -185,6 +185,13 @@ ai.select(context: List, input: Map, candidates: List, options: Map) -> Map
 
 成功 `value` 为 `{status, keys, reason}`。程序必须自行校验：编号归属与重复、数量、`status` 与 `keys` 的一致性、以及后续读取权限/快照/预算。本包不读取文档、不解析 Markdown、不执行被选中的任何内容。
 
+```text
+ai.infer_stream(context: List, input: Map, contract: Map, options: Map) -> Map
+ai.parse_stream(sse_text: Text, max_output_bytes: Int = 16384) -> Map
+```
+
+`infer_stream` 复用同一输入/契约/预算与错误族，发送 `stream: true` 与 `Accept: text/event-stream`，按有界响应读取后解析 OpenAI Chat Completions SSE 增量并对拼接结果执行完整契约校验；成功返回 `{ok: true, value, chunks, meta}`。`parse_stream` 为纯离线 OpenAI SSE 事件解析器（与通用 HTTP SSE 分帧解耦），拒绝缺失 `[DONE]`、工具调用增量、`finish_reason=length`/`content_filter` 与超限输出。
+
 ## 3. 模型协议范围
 
 首版只实现一条协议：**OpenAI-compatible Chat Completions 最小文本请求**（一次 POST，非流式，`stream: false`）。

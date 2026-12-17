@@ -1,0 +1,56 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "linalg",
+  "file": "linalg.mq.md",
+  "dep_alias": "linalg",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "det准": {
+        "type": "bool",
+        "value": true
+      },
+      "lu残差": {
+        "type": "bool",
+        "value": true
+      },
+      "qr残差": {
+        "type": "bool",
+        "value": true
+      },
+      "x0准": {
+        "type": "bool",
+        "value": true
+      },
+      "x1准": {
+        "type": "bool",
+        "value": true
+      },
+      "奇异码": {
+        "type": "text",
+        "value": "linalg.singular_matrix"
+      },
+      "正交残差": {
+        "type": "bool",
+        "value": true
+      },
+      "维错码": {
+        "type": "text",
+        "value": "linalg.dimension_mismatch"
+      },
+      "解残差": {
+        "type": "bool",
+        "value": true
+      },
+      "非方码": {
+        "type": "text",
+        "value": "linalg.not_square"
+      }
+    },
+    "type": "map"
+  }
+}

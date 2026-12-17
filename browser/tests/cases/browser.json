@@ -1,0 +1,64 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "browser",
+  "file": "browser.mq.md",
+  "dep_alias": "browser",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "事件数": {
+        "decimal": "1",
+        "type": "int"
+      },
+      "坏HTML码": {
+        "type": "text",
+        "value": "browser.unsafe_attribute"
+      },
+      "坏URL码": {
+        "type": "text",
+        "value": "browser.unsafe_url"
+      },
+      "坏事件码": {
+        "type": "text",
+        "value": "browser.unsupported_event"
+      },
+      "坏属性码": {
+        "type": "text",
+        "value": "browser.unsafe_attribute"
+      },
+      "坏标签码": {
+        "type": "text",
+        "value": "browser.unsafe_tag"
+      },
+      "本区值": {
+        "type": "text",
+        "value": "dark"
+      },
+      "清后留": {
+        "type": "text",
+        "value": "dark"
+      },
+      "清后空": {
+        "type": "bool",
+        "value": true
+      },
+      "节点文本惰性": {
+        "type": "bool",
+        "value": true
+      },
+      "超额码": {
+        "type": "text",
+        "value": "browser.quota_exceeded"
+      },
+      "跨区空": {
+        "type": "bool",
+        "value": true
+      }
+    },
+    "type": "map"
+  }
+}

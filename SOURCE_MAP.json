@@ -3,154 +3,154 @@
     {
       "id": "math",
       "path": "math",
-      "projected_tree_digest": "sha256:ae72f0ce1fe91c33d94ef7085d67999e702c0053a3cd1908384259d5a902e75a",
+      "projected_tree_digest": "sha256:76e1036d8366f5a8c63fcfb58a8a4d349228e3aca3a0504d3cefeff350d2d998",
       "repository": "marqdo-ext-math",
-      "source_sha": "f7ef25014ae805740a5778914abe8cdb10a5d5b1",
-      "source_tree_digest": "sha256:0efb74547a1abce012b5b36eda69d08afee798bce94d4b09d8325e811044cb9f",
-      "transform_digest": "sha256:4c8ea38aae7682ddc76f0a09e2fcf168f413d2a9d4694afa295ec37db0a40fbb"
+      "source_sha": "d8b34fe4d8a159d665c63eb12e3d78247b05afe0",
+      "source_tree_digest": "sha256:794d8948d1b0fe1b7f6fa1cf6fae659c6dcd89bd940c89d0c1c70de1b83b5fea",
+      "transform_digest": "sha256:83c202a236720eb11283b116de8c67c214513a23a22f4a40a3aae381aad32479"
     },
     {
       "id": "linalg",
       "path": "linalg",
-      "projected_tree_digest": "sha256:c7318638a72564c445ef7cc8855804f7179a5c70a79e8915d410e29116e20929",
+      "projected_tree_digest": "sha256:230d246c91c0fcfdb4c3e00455d1f05184994d20097a58fe2662757e9bbeb1a3",
       "repository": "marqdo-ext-linalg",
-      "source_sha": "773ba9ef2e5dc2f62c984c1702a34a4754519b30",
-      "source_tree_digest": "sha256:028c9e7950bf297a5d4caf6f8d6ff1861760531dfb0b9b2d9c6e1c50aa80b943",
-      "transform_digest": "sha256:8327b1c6a1ab1e459533fbdcec0d04f8e61fbc2d15858535a06477446d145087"
+      "source_sha": "cdbc8ba9d2761f1580f0de52f641142b6a2a99f3",
+      "source_tree_digest": "sha256:da971f3664c2f7c4045ec0a0087d2b61500af5ede9f3d0b019a7855001ec4df1",
+      "transform_digest": "sha256:faf0d471235d88b4e9260caaaef51b83f8a425d564f8a50a3f746e7b8f030244"
     },
     {
       "id": "quantum",
       "path": "quantum",
-      "projected_tree_digest": "sha256:c994ffdf6fc41d78258ce32bc2472cb1a2fc5aa30f55f3d8b2958656bf90241a",
+      "projected_tree_digest": "sha256:7217d159f2b66777cd9490b27d638036acf3438c4fb3449d2d72c3ba9de4caca",
       "repository": "marqdo-ext-quantum",
-      "source_sha": "33f4780e9e9a9d591c93bb783186f5885ffc9739",
-      "source_tree_digest": "sha256:4d710d3fefb4099edd74c329e54932be2ac3263176fde4edd6143f5c867494a6",
-      "transform_digest": "sha256:3f3f0b288841bb0279eb0fe48a374d23edee141b0a265dcaf91d275a1e2d6e52"
+      "source_sha": "552e120d19184b3e65122ec2b761d6aa0eac7081",
+      "source_tree_digest": "sha256:336d6691c6a83419e503fe3b90e4361f2b13fa2b853033266171f1cd9f8479f7",
+      "transform_digest": "sha256:35a63cd8d4d90bef8cbdd110a3195343dc3785b7f2d44e6b05af8fc4b70a7c3c"
     },
     {
       "id": "http",
       "path": "http",
-      "projected_tree_digest": "sha256:9d34919442c19a0cb27cfeb124cb39826af03fb213b596068aa783ff1d5a1c75",
+      "projected_tree_digest": "sha256:daf9f46b6cd02cd1e82b48ce99cb145b1dee6fb3a837958826d05d2aeb2cbed3",
       "repository": "marqdo-ext-http",
-      "source_sha": "f999de31665542b3bde5deacc0b1b08d888b06b1",
-      "source_tree_digest": "sha256:7d540e7473f36f08895c480bae445a33f990a6aa71b6e79aa4e9c99326a829c3",
+      "source_sha": "a689a9c2e08dcb36b5fb0357f7454b23c7d0cd9c",
+      "source_tree_digest": "sha256:89b9627eada56d2fe42585bd179141bd9db0bfb0fda6bf58c936c6a3964e18eb",
       "transform_digest": "sha256:ee6207c990aba8fa5abcbec6537ad67c9dc0a23869b84dc2adb44fc2f2ef7bcd"
     },
     {
       "id": "websocket",
       "path": "websocket",
-      "projected_tree_digest": "sha256:f3e7c1783f97396d818d6d7cc1815b4f0cd5c6952635b9af581927c85354a594",
+      "projected_tree_digest": "sha256:901142275c8698fe429b44aa70dce8b2e368afb36edaf6886b39d450c45e81b4",
       "repository": "marqdo-ext-websocket",
-      "source_sha": "e79f2e78fa24257202daccd68f6135528c39a417",
-      "source_tree_digest": "sha256:cf33444f2fcae2ebce6029d333b6c091ba9cca9194ba3144c7c68a7e1952f4d4",
-      "transform_digest": "sha256:153a19c78b2c8ec63d99e1284988ec5dcc857acf9a139e731f6586ee15e7ff68"
+      "source_sha": "df222f0431aca42a2aeb1fb921b17fa759910fe7",
+      "source_tree_digest": "sha256:0ea055a6b0afb2d1d145da2e290880a9e95d133d8fc014d4e4ae6c36f09d00c9",
+      "transform_digest": "sha256:082fe83d445b4936d11263b94832a8585decfd88315c7734547445a93dd024fd"
     },
     {
       "id": "ai",
       "path": "ai",
-      "projected_tree_digest": "sha256:d535fd5217e4b4387ba59ed2cfaf02ef3b2018465900cd7cfa2193327bc23e48",
+      "projected_tree_digest": "sha256:b61e036e5b9ccec600a8feeb6cb88ed288b43379612afc3e5087cc36f7f23971",
       "repository": "marqdo-ext-ai",
-      "source_sha": "19ea7a6ac55d215d71d2e1c20e0a003f8d4ddc61",
-      "source_tree_digest": "sha256:55fb692b832be3151189cad3cbe5372acd84b6147e5cc5ee20abb112b0c991c2",
-      "transform_digest": "sha256:95b59e1919601152d369cd0421aa821569ea15b6df7c2bbe0dc4d4de1b3627d1"
+      "source_sha": "08ce4691ecd6bfaa16f85f8246b2427d19c71261",
+      "source_tree_digest": "sha256:b0731450449a7a7b707486c35618e9e0423385fd1a90642294255caa5902c8d6",
+      "transform_digest": "sha256:a55e063b632ec92c54df6a7108a4ff531cb66b6235ff7a88acd0cfddb05aa660"
     },
     {
       "id": "mcp",
       "path": "mcp",
-      "projected_tree_digest": "sha256:fb096f024700e85eb55cff21be3fe6a7530da102111b99a7e8e33d78d576c32c",
+      "projected_tree_digest": "sha256:a06905efb5569b8bdc5bb9254f22d24ba9afaa76af0919dd54d1a3cf73b41510",
       "repository": "marqdo-ext-mcp",
-      "source_sha": "df477bceecf6807295087bab8413b20ffa991526",
-      "source_tree_digest": "sha256:5f0a7d1e23408dc669e19cf07946bc1c7bb742f53508e94879ce7e4096d80bcb",
-      "transform_digest": "sha256:a44a5325da13adc844cde69292b6e2e4e7036d63762f7983c174929f9edbcb68"
+      "source_sha": "ec8137dee910227c8f3ef8de51903c57a3b1e6a8",
+      "source_tree_digest": "sha256:a2acbcd556ec3399f76d503f240684e39b0a45e65a3968b3375b185dd0e11d87",
+      "transform_digest": "sha256:7d79b56ee0eaa50b216bd26064bd45528788ac5c551e53f20e5b5199dc45bfe1"
     },
     {
       "id": "crypto",
       "path": "crypto",
-      "projected_tree_digest": "sha256:f4f82dd623fb3b36c4569ae0f7523b10ea088efd11b52e62ba35151b043aa29f",
+      "projected_tree_digest": "sha256:e3980f0bded476f67c4fc200844cec03f22661e2ea6877ad00e7b55821d249a5",
       "repository": "marqdo-ext-crypto",
-      "source_sha": "21529b8b25cffc50054897127675b68ded8da6e7",
-      "source_tree_digest": "sha256:782ab776653e090ee32a1c6e1d7a18a60872a34b2e06a5ce597c0c5a7a7942f5",
-      "transform_digest": "sha256:6b0144e8f1a5c7527af3dc8d8aa2c20ba5a60d660095e3648eca5ebd5ae29648"
+      "source_sha": "87efd834da6de1e9b2ddc1195af394d34f259794",
+      "source_tree_digest": "sha256:d0341ef2696cc07dc128c3630c62cf19baf98a333184cd972e6dee0056ec30a8",
+      "transform_digest": "sha256:88891c202fb95516ed4fc6b43838da398bf713424a0993113c5b945e1ffea903"
     },
     {
       "id": "database",
       "path": "database",
-      "projected_tree_digest": "sha256:b04619044d1186e0e5c3a5c7fe491902a1cba1b636724c7377c4b5d20fbef450",
+      "projected_tree_digest": "sha256:7407a5a80865fe482b5f1936a542a84c4998f4804f15aafc32e4ff98ce0944fd",
       "repository": "marqdo-ext-database",
-      "source_sha": "e86a397c8ebcd8c16049977f55fd320228eaddd8",
-      "source_tree_digest": "sha256:2358a4beba3cd831f2fc0f8fd24949580a99eae7f195ed637b55d55d852ed30a",
-      "transform_digest": "sha256:fb6043287976113278665d5f2bc809accbc336bb83d86d24b7564c72fcb9a819"
+      "source_sha": "7546e0873b6a1daa728497ae901f23b943519acc",
+      "source_tree_digest": "sha256:01e0dd09b2e46538bb748613feea9def27f87dde1a2121ca62d844273dc3446d",
+      "transform_digest": "sha256:7b56078b933e8ecf1fe44a1fbbd79abd8f6108e311b3d5c120286e6375bea7c3"
     },
     {
       "id": "storage",
       "path": "storage",
-      "projected_tree_digest": "sha256:a3c5057108cac70bac19a582592582ac6c4092c7b3c1b73ab635c2340700a3c4",
+      "projected_tree_digest": "sha256:88f51f7cf07d5d908a88d5bed83d89cc161b9db937bcbac9d342aa459642919d",
       "repository": "marqdo-ext-storage",
-      "source_sha": "6a798f099eaa9e826016bd1555d4e354113531f9",
-      "source_tree_digest": "sha256:00c5630cf09105aab9008084dcb2650950336bdf8a866de7372d659507313492",
-      "transform_digest": "sha256:30c7c16afda7df1e543733b88d54a63bef97f7b8ae8e11d7c1ed11f5131c42aa"
+      "source_sha": "4a39421374f93a72169cf69256ac28df5a9cf29f",
+      "source_tree_digest": "sha256:921e44e37a13fb9f4d9a4be22ff675d1e2b6fbcb72cd20eedee46ddaf6b589ad",
+      "transform_digest": "sha256:a315b3a904f6752ade8e4c33459f4a3a283d2a5b7dd840a934a1b316ef640b5a"
     },
     {
       "id": "cache",
       "path": "cache",
-      "projected_tree_digest": "sha256:3071e659bf27ca41d556496af008263c79b4dd592254bf799c81c4d0c0ab60a0",
+      "projected_tree_digest": "sha256:a5d32392d5a22648439e075849988d2b55886a778955e1ab4e0fda04b5cfdfb0",
       "repository": "marqdo-ext-cache",
-      "source_sha": "0357907e1decf0f4cb3057505a96077cacbe98b1",
-      "source_tree_digest": "sha256:644ec1847e13ac489b32bba3b9cbf38fe9ab60139d5c1b35892f5f83cb252ca1",
-      "transform_digest": "sha256:4c743f4925afe31f37c951315e67a2c894f214d057b69f9458f9ea377278be45"
+      "source_sha": "dfc423fcf90dc0854013be01f045ee157af3ccf0",
+      "source_tree_digest": "sha256:a205171f6eeda595c55de37e45dedef90f5674a43daac399239beb531e1c10f3",
+      "transform_digest": "sha256:30de8ea1880771819eb53161e3f8a5ee1ac5a58b20287258db2a6cf2250a3657"
     },
     {
       "id": "security",
       "path": "security",
-      "projected_tree_digest": "sha256:676bfbb6f52559743d1a24f26a0b8f13c90cc408eae30ac95c54b60c73911622",
+      "projected_tree_digest": "sha256:a5ac498b8c88b5f7a4108a9203252598209e67eaafaf316b54635012743635c8",
       "repository": "marqdo-ext-security",
-      "source_sha": "693901824947422bac4a5f89f2af41b349dbc579",
-      "source_tree_digest": "sha256:278154e37265cb4610e9d454dc7cb596bf609a2bf1daa509a9f36a31ba52ad89",
-      "transform_digest": "sha256:676bfc8b1e7482cc3e7e2dd332ab4b05f388e50534e2501c00cc6d4faef88fe8"
+      "source_sha": "f82c18a3ee5c06490cd250fed46889b1d6180394",
+      "source_tree_digest": "sha256:cdac0ad3ddfd6c209269c9128151ac9749d7ec27520f5d5337235272f24c0bf2",
+      "transform_digest": "sha256:9f98d7cde714a8fb46fb69855749c5c8f7b1c6c1d45e9418acf6d9f3ca1dd2ff"
     },
     {
       "id": "browser",
       "path": "browser",
-      "projected_tree_digest": "sha256:23978ea97813d575c15a553076e0890ead60cda46662ef8fc7e65496d84c4873",
+      "projected_tree_digest": "sha256:74617f1e88919b41db96418df6873e6f7a87276f069bf92900da919b19e46cd2",
       "repository": "marqdo-ext-browser",
-      "source_sha": "35c1a75fd00281e82d81f5dea5cdc853c93e9871",
-      "source_tree_digest": "sha256:1bbe32552a01dab9de3e00b7391cfef759241e76d4c80ad902585e0c3b222aed",
-      "transform_digest": "sha256:b3fca0b0ca7f75dbb218ac8f872aac813e662598ca26900ebe7a29c086c7db28"
+      "source_sha": "519b33da9af85926fa3c6cbdf9fcf571025770c1",
+      "source_tree_digest": "sha256:e709fbdd6881c806a4f9cba6c01c7b8a666d7ac001b87ae7e4184593026ee10b",
+      "transform_digest": "sha256:6b7bb24951f6124ca425ec348c751b5ed0f5979233d7599a4e466d6de85ae371"
     },
     {
       "id": "document",
       "path": "document",
-      "projected_tree_digest": "sha256:ecc780291ba1d87675fe2b84a7d7a6999865940fa69b9ffed559bed992fa49d8",
+      "projected_tree_digest": "sha256:4fc50cab95bdc41eed8ce7b3a36018c86c4b31a641603337e7ba878f6e0d9f0e",
       "repository": "marqdo-ext-document",
-      "source_sha": "eb88be346aa16703877754d5239c4c98421260d2",
-      "source_tree_digest": "sha256:1806ce1bedad44e0d478c9db2a7783017e6783cb6c12ccad82142779c30d0e63",
-      "transform_digest": "sha256:b04176230982a30a24d1fc6c510910755185298a259d2d38e93ae98aa46a9915"
+      "source_sha": "d60af2d31cfae3afae9321b8fadfe44e6e137bda",
+      "source_tree_digest": "sha256:0dd4b12b29267df94206b4a78210916cb680b48afe75b605ac1201410e67eeff",
+      "transform_digest": "sha256:ad0eaecbdfe26f6fa7910e92f075b93124787f9e5bf70423a4ef1c2f21d326a1"
     },
     {
       "id": "archive",
       "path": "archive",
-      "projected_tree_digest": "sha256:bbe85b80e01dfefaf7bf5b8265057d795cb32c5b9848e2dda1a4eb57dbf5752b",
+      "projected_tree_digest": "sha256:e571a9b36c1a4ffeabc3dbe968f534009116d0fc556018289bd8d4b48649d92f",
       "repository": "marqdo-ext-archive",
-      "source_sha": "8c3aad565a88350482b6b13f7add9b030b8da6b9",
-      "source_tree_digest": "sha256:1846b839c3b2b5c657b59c20860992e1192dbafe1856027ccd81e45b0a497ded",
+      "source_sha": "76edf6b5bd800e87a4b371a3c6c174d416b02ed7",
+      "source_tree_digest": "sha256:097e7ce9459ebaa9e4c3b64c45cdcb26b16943317d6be50f363db83dea5ca6e8",
       "transform_digest": "sha256:28d980c8325e2427d60424851c811627bb8d7c5c96bb5bd024dced5ba7fac029"
     },
     {
       "id": "engineering",
       "path": "engineering",
-      "projected_tree_digest": "sha256:e07ee0d88a55d0093ab3c2c23c4777496e09437b39cf5a90368b7e455a46d553",
+      "projected_tree_digest": "sha256:a568b5a5acde75da8459bc7d8a25dd8fa9214781b2c2377be79bf2c2cdf8eb76",
       "repository": "marqdo-ext-engineering",
-      "source_sha": "b9f3ddba05f1f2a7df4163087d059aacc07fba79",
-      "source_tree_digest": "sha256:1d75731fb75af53a228512c8a1b3ba0159cafaa5513171a4006804cc32b94f9f",
-      "transform_digest": "sha256:ec7064fa196bc7f0cd21b05a8f4caf3c439fe54e38dca667e6b5bc24d4da2f3c"
+      "source_sha": "19d34395ef3ca3d7db1a8b6bebc2d7ba6721ca3f",
+      "source_tree_digest": "sha256:b1ea1dc7f7b60d3f5b33e51cfad7b224dddfe81620c91e96a76de4281c04547b",
+      "transform_digest": "sha256:226017e829a504e226b50816cbbd87c0319d52b7801567980edce74295c98184"
     },
     {
       "id": "regex",
       "path": "regex",
-      "projected_tree_digest": "sha256:e85e0b78defb416b196abdd14a0559ab81c4e14afa3cd7fc57c5101206dcb169",
+      "projected_tree_digest": "sha256:2187dbdafe96c5fdb591e7a514cf18ed8c4e2106ddc7c4ec27b9a19c1d2efd6c",
       "repository": "marqdo-ext-regex",
-      "source_sha": "77d2295b4d7ccc12e3f4b16ca5707dcbbaf4bf09",
-      "source_tree_digest": "sha256:bef6faf32474ecf7703d845e1a1e7315f92f6bfc36d026fc16935978a7538724",
+      "source_sha": "d446926162a40c6a46439a54bb91b1fba5824eda",
+      "source_tree_digest": "sha256:cfe74e0ccb4d3ec23f3a948aeb532071e830379f074f3e53dea39f016762588e",
       "transform_digest": "sha256:e44c7880bf84f1b636e3796881f3c8840f26062d386191792d33bcb18365363e"
     },
     {
@@ -165,11 +165,11 @@
     {
       "id": "datetime",
       "path": "datetime",
-      "projected_tree_digest": "sha256:abe382b9974b1e4c85666a53cea8383157bcc733be626979d6a824d2ac95c4e7",
+      "projected_tree_digest": "sha256:88278dc9583d3bdbb54f7a25abd5dcf401f542c55e4f47b72a41d3a2cf53f017",
       "repository": "marqdo-ext-datetime",
-      "source_sha": "5e2e2a1b34455c123dd5023e4cb958e7c99eeb8b",
-      "source_tree_digest": "sha256:a5fe815e6fa2164e939751e9c7bbae373745ca4e59123218fce762cd5c31dc4d",
-      "transform_digest": "sha256:25ab3de6d71514fda3039cbd6a418c09dc2a8c2ac68f52058c9ed2cdaab94694"
+      "source_sha": "6fc1d52686e3a52d113e898d48304630b41a1a92",
+      "source_tree_digest": "sha256:581c33d3958a7353fd81388b9ce9773bb3628e084cb1c05c1d7579f4ba92dfb6",
+      "transform_digest": "sha256:60ed836ce3c5326adb327a8aeec1b214d7e932a0db07b7fe1bbda9a2c22c418d"
     },
     {
       "id": "web-design",
@@ -208,14 +208,14 @@
       "path": ".github/workflows/release.yml"
     }
   ],
-  "projected_tree_digest": "sha256:4e6bfbdb886c1540a418fa9ce4f739563eae12e6c1e40ba087997a89e45e63a9",
+  "projected_tree_digest": "sha256:dea5cbdd301bdffb67b3387e278f89a98c1ad37ec9f3ae2e6930f7e40ac6c4c9",
   "projection_policy_digest": "sha256:ecc8cb290ba975e07a5864f341dafdc6a352f6bf2e120a63b6e1d2c1b16360ca",
   "public_repository": "marqdo-ext",
   "schema": "marqdo.public-source-map",
   "schema_version": 1,
   "source": {
-    "domain_sha": "7eb7f32cca1178e5ad753c908e17adeb37f29a21",
-    "root_sha": "217d01e6274d0ee8947b4e57de348101ce51bce3"
+    "domain_sha": "a5734e941790db91fc64f0541f23da256f319677",
+    "root_sha": "3b82211ccd4ef944677042879b48f656da1bdbef"
   },
   "transforms": [
     {

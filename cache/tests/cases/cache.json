@@ -1,0 +1,57 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "cache",
+  "file": "cache.mq.md",
+  "dep_alias": "cache",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "到期": {
+        "items": [
+          {
+            "type": "bool",
+            "value": false
+          },
+          {
+            "type": "none"
+          }
+        ],
+        "type": "list"
+      },
+      "命中": {
+        "items": [
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "text",
+            "value": "v"
+          }
+        ],
+        "type": "list"
+      },
+      "回收可写": {
+        "type": "bool",
+        "value": true
+      },
+      "坏TTL码": {
+        "type": "text",
+        "value": "cache.invalid_ttl"
+      },
+      "有效数": {
+        "decimal": "2",
+        "type": "int"
+      },
+      "超容码": {
+        "type": "text",
+        "value": "cache.capacity_exceeded"
+      }
+    },
+    "type": "map"
+  }
+}

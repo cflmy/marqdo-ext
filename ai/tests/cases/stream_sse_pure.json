@@ -1,0 +1,24 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "stream_sse_pure",
+  "kind": "local",
+  "entry": "tests/integration/stream_sse_pure.mq.md",
+  "function": "主流程",
+  "args": [],
+  "grants": [],
+  "mode": "pure",
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": true,
+      "value": {
+        "content": "Hello",
+        "chunk_count": 2,
+        "finish": "stop",
+        "over_code": "ai.output_truncated",
+        "incomplete_code": "ai.output_truncated"
+      }
+    }
+  }
+}

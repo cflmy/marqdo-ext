@@ -31,6 +31,9 @@ CASES = REPO / "tests" / "cases"
 SCHEMA = "marqdo.ai-test-case"
 SCHEMA_VERSION = 1
 REDACTED = "<redacted>"
+MARQDO_RANGE = ">=3.1.1-beta.2,<4.0.0"
+# The former beta constraint also admits stable 3.x, so use a disjoint range.
+INCOMPATIBLE_RANGE = "<3.0.0"
 
 
 class CaseError(Exception):
@@ -41,16 +44,37 @@ def run(cmd: list[str], cwd: Path, env: dict[str, str], timeout: int = 180) -> s
     return subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True, timeout=timeout)
 
 
-def consumer_manifest(alias: str) -> str:
+def consumer_manifest(alias: str, marqdo_range: str = MARQDO_RANGE) -> str:
     return (
         "project:\n"
         "  name: ai-acceptance-consumer\n"
         "  version: 0.0.0\n"
-        '  marqdo: ">=3.0.0-beta.1,<4.0.0"\n'
+        f'  marqdo: "{marqdo_range}"\n'
         "dependencies:\n"
         f"  {alias}:\n"
         f"    path: ./deps/{alias}\n"
     )
+
+
+def check_incompatible_range_lock(env: dict[str, str]) -> None:
+    with tempfile.TemporaryDirectory(prefix="mq-ai-lock-") as tmp:
+        consumer = Path(tmp) / "consumer"
+        deps_ai = consumer / "deps" / "ai"
+        deps_ai.parent.mkdir(parents=True)
+        copy_package(deps_ai)
+        (consumer / "marqdo.yaml").write_text(
+            consumer_manifest("ai", INCOMPATIBLE_RANGE), encoding="utf-8"
+        )
+        lock = run([env["MARQDO_BIN"], "lock"], consumer, env)
+        if lock.returncode == 0:
+            raise CaseError("incompatible range: marqdo lock unexpectedly succeeded")
+        if "package.marqdo_incompatible" not in lock.stderr:
+            raise CaseError(
+                "incompatible range: marqdo lock failed without "
+                f"package.marqdo_incompatible: {lock.stderr}"
+            )
+        if (consumer / "marqdo.lock").exists():
+            raise CaseError("incompatible range: marqdo lock left marqdo.lock")
 
 
 def copy_package(target: Path) -> None:
@@ -353,6 +377,14 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="mq-ai-acceptance-") as tmp:
         workdir = Path(tmp)
         try:
+            check_incompatible_range_lock(env)
+            print("PASS incompatible-range-lock-rejected")
+            summary["cases"].append({"name": "incompatible-range-lock-rejected", "status": "PASS"})
+        except (CaseError, OSError) as error:
+            failures += 1
+            print(f"FAIL {error}", file=sys.stderr)
+            summary["cases"].append({"name": "incompatible-range-lock-rejected", "status": "FAIL", "detail": str(error)[:2000]})
+        try:
             prepare_consumer(workdir, env)
         except (CaseError, OSError) as error:
             print(f"FAIL setup: {error}", file=sys.stderr)
@@ -372,8 +404,9 @@ def main() -> int:
                 failures += 1
                 print(f"FAIL {name}: {error}", file=sys.stderr)
                 summary["cases"].append({"name": name, "status": "FAIL", "detail": str(error)[:2000]})
+    total = len(cases) + 1
     summary["status"] = "PASS" if failures == 0 else "FAIL"
-    summary["passed"] = len(cases) - failures
+    summary["passed"] = total - failures
     summary["failed"] = failures
     out = os.environ.get("MARQDO_AI_OUT")
     if out:
@@ -381,9 +414,9 @@ def main() -> int:
         target.mkdir(parents=True, exist_ok=True)
         (target / "acceptance.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     if failures:
-        print(f"{failures} of {len(cases)} cases failed", file=sys.stderr)
+        print(f"{failures} of {total} cases failed", file=sys.stderr)
         return 1
-    print(f"{len(cases)} cases passed ({version})")
+    print(f"{total} cases passed ({version})")
     return 0
 
 

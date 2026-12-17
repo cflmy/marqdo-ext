@@ -1,0 +1,100 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "zip",
+  "file": "zip.mq.md",
+  "dep_alias": "archive",
+  "args": [
+    "--allow-read",
+    "**",
+    "--allow-write",
+    "**"
+  ],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "坏CRC码": {
+        "type": "text",
+        "value": "archive.corrupt_zip"
+      },
+      "建源": {
+        "type": "bool",
+        "value": true
+      },
+      "打包": {
+        "entries": {
+          "bytes": {
+            "decimal": "116",
+            "type": "int"
+          },
+          "entries": {
+            "decimal": "1",
+            "type": "int"
+          }
+        },
+        "type": "map"
+      },
+      "正常解包": {
+        "entries": {
+          "entries": {
+            "decimal": "1",
+            "type": "int"
+          },
+          "files": {
+            "decimal": "1",
+            "type": "int"
+          }
+        },
+        "type": "map"
+      },
+      "目标冲突码": {
+        "type": "text",
+        "value": "archive.target_exists"
+      },
+      "穿越无残留": {
+        "type": "bool",
+        "value": true
+      },
+      "穿越码": {
+        "type": "text",
+        "value": "archive.path_traversal"
+      },
+      "解回字节": {
+        "items": [
+          {
+            "decimal": "0",
+            "type": "int"
+          },
+          {
+            "decimal": "255",
+            "type": "int"
+          }
+        ],
+        "type": "list"
+      },
+      "超预算无残留": {
+        "type": "bool",
+        "value": true
+      },
+      "超预算码": {
+        "type": "text",
+        "value": "archive.budget_exceeded"
+      },
+      "重复码": {
+        "type": "text",
+        "value": "archive.duplicate_entry"
+      },
+      "链接无残留": {
+        "type": "bool",
+        "value": true
+      },
+      "链接码": {
+        "type": "text",
+        "value": "archive.symlink_forbidden"
+      }
+    },
+    "type": "map"
+  }
+}

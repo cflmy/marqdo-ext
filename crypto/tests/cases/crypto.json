@@ -1,0 +1,61 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "crypto",
+  "file": "crypto.mq.md",
+  "dep_alias": "crypto",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "abc": {
+        "type": "text",
+        "value": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      },
+      "hmac1": {
+        "type": "text",
+        "value": "f7bc83f430538424b13298e6aa6fb143ef4d59a14946175997479dbc2d1a3cd8"
+      },
+      "hmac_rfc2": {
+        "type": "text",
+        "value": "5bdcc146bf60754e6a042426089575c75a003f089d2739839dec58b964ec3843"
+      },
+      "二进制十六": {
+        "type": "text",
+        "value": "f742b965f156c10374bc23aea96e3a8aff8facd6fc079defeaa30219ad86f211"
+      },
+      "常时": {
+        "items": [
+          {
+            "type": "bool",
+            "value": true
+          },
+          {
+            "type": "bool",
+            "value": false
+          }
+        ],
+        "type": "list"
+      },
+      "空": {
+        "type": "text",
+        "value": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "长密钥": {
+        "type": "text",
+        "value": "943c37ccc4a1c936701558cd8223aa4392265039fb827b4a15791f5e38889b51"
+      },
+      "非法字节码": {
+        "type": "text",
+        "value": "crypto.invalid_bytes"
+      },
+      "非法输入码": {
+        "type": "text",
+        "value": "crypto.invalid_input"
+      }
+    },
+    "type": "map"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "engineering",
+  "file": "engineering.mq.md",
+  "dep_alias": "engineering",
+  "args": [
+    "--allow-read", "ws",
+    "--allow-read", "ws/**",
+    "--allow-write", "ws",
+    "--allow-write", "ws/**"
+  ],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "初写数": {
+        "decimal": "2",
+        "type": "int"
+      },
+      "失败后未变": {
+        "type": "bool",
+        "value": true
+      },
+      "护git码": {
+        "type": "text",
+        "value": "eng.protected_path"
+      },
+      "改后摘要变": {
+        "type": "bool",
+        "value": true
+      },
+      "歧义写数": {
+        "decimal": "0",
+        "type": "int"
+      },
+      "歧义码": {
+        "type": "text",
+        "value": "eng.ambiguous_match"
+      },
+      "清单字节": {
+        "decimal": "30",
+        "type": "int"
+      },
+      "清单数": {
+        "decimal": "2",
+        "type": "int"
+      },
+      "越界码": {
+        "type": "text",
+        "value": "eng.path_escape"
+      },
+      "过期码": {
+        "type": "text",
+        "value": "eng.stale_digest"
+      }
+    },
+    "type": "map"
+  }
+}

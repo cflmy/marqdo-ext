@@ -1,0 +1,48 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "datetime",
+  "file": "datetime.mq.md",
+  "dep_alias": "datetime",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "上海ISO": {
+        "type": "text",
+        "value": "2024-03-10T01:00:00+08:00"
+      },
+      "日历ISO": {
+        "type": "text",
+        "value": "2024-03-10T12:00:00-04:00"
+      },
+      "日历跨春切秒": {
+        "decimal": "82800",
+        "type": "int"
+      },
+      "未知区码": {
+        "type": "text",
+        "value": "datetime.unknown_timezone"
+      },
+      "空缺码": {
+        "type": "text",
+        "value": "datetime.nonexistent_local_time"
+      },
+      "经过ISO": {
+        "type": "text",
+        "value": "2024-03-10T13:00:00-04:00"
+      },
+      "重叠差秒": {
+        "decimal": "3600",
+        "type": "int"
+      },
+      "重叠拒码": {
+        "type": "text",
+        "value": "datetime.ambiguous_local_time"
+      }
+    },
+    "type": "map"
+  }
+}

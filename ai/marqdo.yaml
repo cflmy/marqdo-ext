@@ -12,4 +12,4 @@ project:
 dependencies:
   http:
     git: https://github.com/cflmy/marqdo-ext/tree/main/http
-    rev: f999de31665542b3bde5deacc0b1b08d888b06b1
+    rev: a689a9c2e08dcb36b5fb0357f7454b23c7d0cd9c

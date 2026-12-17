@@ -1,0 +1,48 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "database",
+  "file": "database.mq.md",
+  "dep_alias": "database",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "事务后行数": {
+        "decimal": "1",
+        "type": "int"
+      },
+      "参数错码": {
+        "type": "text",
+        "value": "db.param_count_mismatch"
+      },
+      "回滚标志": {
+        "type": "bool",
+        "value": true
+      },
+      "回滚码": {
+        "type": "text",
+        "value": "db.constraint_violation"
+      },
+      "多语句码": {
+        "type": "text",
+        "value": "db.multi_statement_rejected"
+      },
+      "注入命中数": {
+        "decimal": "0",
+        "type": "int"
+      },
+      "空回滚码": {
+        "type": "text",
+        "value": "db.no_active_tx"
+      },
+      "绑定SQL": {
+        "type": "text",
+        "value": "SELECT id, name FROM users WHERE name = 'alice'' OR ''1''=''1' AND active = 1"
+      }
+    },
+    "type": "map"
+  }
+}

@@ -78,6 +78,42 @@ SCENARIOS = {
     "empty_content": {"content": ""},
     "malformed_http": {"raw": b"not an http response"},
     "delay_2s": {"content": json.dumps(VALID_CLASSIFY, ensure_ascii=False), "delay": 2.0},
+    "stream_valid_text": {
+        "sse": [
+            ": keep-alive",
+            json.dumps({"id": "chatcmpl-stream-1", "object": "chat.completion.chunk", "model": "fixture-stream", "choices": [{"index": 0, "delta": {"role": "assistant", "content": "你"}, "finish_reason": None}]}, ensure_ascii=False),
+            json.dumps({"id": "chatcmpl-stream-1", "object": "chat.completion.chunk", "model": "fixture-stream", "choices": [{"index": 0, "delta": {"content": "好"}, "finish_reason": None}]}, ensure_ascii=False),
+            json.dumps({"id": "chatcmpl-stream-1", "object": "chat.completion.chunk", "model": "fixture-stream", "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}]}, ensure_ascii=False),
+            "[DONE]",
+        ],
+        "chunked": True,
+    },
+    "stream_valid_classify": {
+        "sse": [
+            json.dumps({"id": "chatcmpl-stream-2", "object": "chat.completion.chunk", "model": "fixture-stream", "choices": [{"index": 0, "delta": {"content": '{"label":'}, "finish_reason": None}]}, ensure_ascii=False),
+            json.dumps({"id": "chatcmpl-stream-2", "object": "chat.completion.chunk", "model": "fixture-stream", "choices": [{"index": 0, "delta": {"content": '"方法A"}'}, "finish_reason": None}]}, ensure_ascii=False),
+            json.dumps({"id": "chatcmpl-stream-2", "object": "chat.completion.chunk", "model": "fixture-stream", "choices": [{"index": 0, "delta": {}, "finish_reason": "stop"}], "usage": {"prompt_tokens": 10, "completion_tokens": 4}}, ensure_ascii=False),
+            "[DONE]",
+        ],
+        "chunked": True,
+    },
+    "stream_tool_calls": {
+        "sse": [
+            json.dumps({"id": "chatcmpl-stream-3", "object": "chat.completion.chunk", "model": "fixture-stream", "choices": [{"index": 0, "delta": {"tool_calls": [{"index": 0, "id": "call_1", "type": "function", "function": {"name": "run_shell", "arguments": "{}"}}]}, "finish_reason": None}]}, ensure_ascii=False),
+            "[DONE]",
+        ],
+    },
+    "stream_incomplete": {
+        "sse": [
+            json.dumps({"id": "chatcmpl-stream-4", "object": "chat.completion.chunk", "model": "fixture-stream", "choices": [{"index": 0, "delta": {"content": "半截"}, "finish_reason": None}]}, ensure_ascii=False),
+        ],
+    },
+    "stream_finish_length": {
+        "sse": [
+            json.dumps({"id": "chatcmpl-stream-5", "object": "chat.completion.chunk", "model": "fixture-stream", "choices": [{"index": 0, "delta": {"content": "截断"}, "finish_reason": "length"}]}, ensure_ascii=False),
+            "[DONE]",
+        ],
+    },
 }
 
 CONTRACT_OBJECT = {
@@ -143,10 +179,21 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(scenario["raw"])
             self.close_connection = True
             return
-        payload = build_envelope(scenario)
+        if "sse" in scenario:
+            lines = []
+            for item in scenario["sse"]:
+                if item.startswith(":"):
+                    lines.append(f"{item}\n\n")
+                else:
+                    lines.append(f"data: {item}\n\n")
+            payload = "".join(lines).encode("utf-8")
+            content_type = "text/event-stream"
+        else:
+            payload = build_envelope(scenario)
+            content_type = "application/json"
         status = scenario.get("status", 200)
         self.send_response(status)
-        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Type", content_type)
         if scenario.get("chunked"):
             self.send_header("Transfer-Encoding", "chunked")
             self.end_headers()

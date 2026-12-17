@@ -1,0 +1,61 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "document",
+  "file": "document.mq.md",
+  "dep_alias": "document",
+  "args": [
+    "--allow-read",
+    "patch-demo.md",
+    "--allow-write",
+    "patch-demo.md"
+  ],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "写初": {
+        "type": "bool",
+        "value": true
+      },
+      "单改数": {
+        "decimal": "1",
+        "type": "int"
+      },
+      "原子拒码": {
+        "type": "text",
+        "value": "document.not_found"
+      },
+      "原子未变": {
+        "type": "bool",
+        "value": true
+      },
+      "回写": {
+        "type": "text",
+        "value": "hello-writeback"
+      },
+      "批改数": {
+        "decimal": "2",
+        "type": "int"
+      },
+      "最终内容": {
+        "type": "text",
+        "value": "header\nALPHA BETA GAMMA\n<!-- marqdo-out\nhello-writeback\n-->\nfooter\n"
+      },
+      "歧义码": {
+        "type": "text",
+        "value": "document.ambiguous_match"
+      },
+      "自目录ok": {
+        "type": "bool",
+        "value": true
+      },
+      "过期码": {
+        "type": "text",
+        "value": "document.stale_digest"
+      }
+    },
+    "type": "map"
+  }
+}

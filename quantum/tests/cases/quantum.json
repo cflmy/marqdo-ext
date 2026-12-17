@@ -1,0 +1,40 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "quantum",
+  "file": "quantum.mq.md",
+  "dep_alias": "quantum",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "bell准": {
+        "type": "bool",
+        "value": true
+      },
+      "hzh得1": {
+        "type": "bool",
+        "value": true
+      },
+      "x得1": {
+        "type": "bool",
+        "value": true
+      },
+      "同位码": {
+        "type": "text",
+        "value": "quantum.invalid_qubit"
+      },
+      "未归一码": {
+        "type": "text",
+        "value": "quantum.not_normalized"
+      },
+      "越界码": {
+        "type": "text",
+        "value": "quantum.invalid_qubit"
+      }
+    },
+    "type": "map"
+  }
+}

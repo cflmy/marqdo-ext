@@ -5,6 +5,7 @@ import:
   contract: "./contract.mq.md"
   context: "./context.mq.md"
   protocol: "./protocol.mq.md"
+  stream: "./stream.mq.md"
   transport: "./transport.mq.md"
 ---
 
@@ -426,5 +427,84 @@ import:
 
 `end`
 **结果 = protocol.解析响应(配置, 交换.状态, 交换.头, 交换.体, 契约, 限制)**
+
+`return 统一失败(结果)`
+
+## 流式推理
+
+`params(上下文, 输入, 契约, 选项)`
+
+一次流式逻辑模型请求（stream=true）：与非流式推理共享输入、契约与预算检查，解析 SSE 增量并校验最终契约，不重试、不降级、不执行工具调用。
+
+**选项检查 = 校验选项(选项)**
+
+`if not 选项检查.ok`
+
+`return 失败("ai.input_invalid", 选项检查.message)`
+
+`end`
+**配置 = 选项检查.配置**
+
+**限制 = 选项检查.限制**
+
+**上下文检查 = context.校验上下文(上下文)**
+
+`if not 上下文检查.ok`
+
+`return 统一失败(上下文检查)`
+
+`end`
+**输入检查 = json.值合法(输入, 0)**
+
+`if not 输入检查.ok`
+
+`return 失败("ai.input_invalid", 输入检查.message)`
+
+`end`
+**契约检查 = contract.检查契约(契约, 0)**
+
+`if not 契约检查.ok`
+
+`return 失败("ai.contract_unsupported", 契约检查.message)`
+
+`end`
+**契约字节 = bytes.字节数(json.编码(契约))**
+
+`if 契约字节 > 16384`
+
+`return 失败("ai.budget_exceeded", "输出契约超过 16 KiB")`
+
+`end`
+**凭证 = 读取凭证(配置)**
+
+`if not 凭证.ok`
+
+`return 统一失败(凭证)`
+
+`end`
+**请求体 = protocol.流式请求体(配置, 上下文, 输入, 契约, 限制)**
+
+`if not 请求体.ok`
+
+`return 统一失败(请求体)`
+
+`end`
+**体字节 = bytes.编码(请求体.文本)**
+
+**组装 = protocol.组装流式请求(配置, 体字节, 凭证.value)**
+
+`if not 组装.ok`
+
+`return 统一失败(组装)`
+
+`end`
+**交换 = transport.发送(map.get(配置, "endpoint"), map.get(配置, "transport"), 组装.请求字节, map.get(限制, "max_response_bytes"))**
+
+`if not 交换.ok`
+
+`return 统一失败(交换)`
+
+`end`
+**结果 = stream.解析流式响应(配置, 交换.状态, 交换.头, 交换.体, 契约, 限制)**
 
 `return 统一失败(结果)`

@@ -2,17 +2,17 @@ lock_version: 4
 content_profile_version: 1
 root:
   package: root:marqdo-ext-ai@0.1.0
-  manifest_digest: 272d71032333178fced2691499c94b5b3c5add17ddeeb3eb24cb513bf699c9ec
+  manifest_digest: 3143d5c0586f9a248a72c67eb42c7c88cad7c86fde509e7ad4f1a0e0db13ad9d
 packages:
-- instance_id: dep:marqdo-ext-http@0.1.0#7f2a043bfae3624bf763b815b64fabcf3a826c24be9c79721b3f804cde7e9e5c
+- instance_id: dep:marqdo-ext-http@0.1.0#9a6b3515a2dd7259351859a1b1ce9f5dd392af43b6c2b5bb8adb953e532f6fda
   name: marqdo-ext-http
   version: 0.1.0
   source:
     kind: git
     url: https://github.com/cflmy/marqdo-ext/tree/main/http
-    rev: f999de31665542b3bde5deacc0b1b08d888b06b1
-  content_digest: 7f2a043bfae3624bf763b815b64fabcf3a826c24be9c79721b3f804cde7e9e5c
+    rev: a689a9c2e08dcb36b5fb0357f7454b23c7d0cd9c
+  content_digest: 9a6b3515a2dd7259351859a1b1ce9f5dd392af43b6c2b5bb8adb953e532f6fda
   manifest_digest: 6f60900749a65b8ea8b5c3b74b393cc6593fd819dde9f6904e820b2f7a2c845b
   dependencies: {}
 root_dependencies:
-  http: dep:marqdo-ext-http@0.1.0#7f2a043bfae3624bf763b815b64fabcf3a826c24be9c79721b3f804cde7e9e5c
+  http: dep:marqdo-ext-http@0.1.0#9a6b3515a2dd7259351859a1b1ce9f5dd392af43b6c2b5bb8adb953e532f6fda

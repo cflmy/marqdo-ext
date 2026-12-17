@@ -1,0 +1,64 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "mcp",
+  "file": "mcp.mq.md",
+  "dep_alias": "mcp",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "初始化方法": {
+        "type": "text",
+        "value": "initialize"
+      },
+      "合法工具": {
+        "type": "text",
+        "value": "search_docs"
+      },
+      "工具数": {
+        "decimal": "2",
+        "type": "int"
+      },
+      "描述惰性": {
+        "type": "bool",
+        "value": false
+      },
+      "未授权码": {
+        "type": "text",
+        "value": "mcp.unauthorized_tool"
+      },
+      "未知码": {
+        "type": "text",
+        "value": "mcp.unknown_tool"
+      },
+      "缺参码": {
+        "type": "text",
+        "value": "mcp.invalid_arguments"
+      },
+      "调用结果": {
+        "type": "text",
+        "value": "matched"
+      },
+      "调用非错": {
+        "type": "bool",
+        "value": true
+      },
+      "过大码": {
+        "type": "text",
+        "value": "mcp.response_too_large"
+      },
+      "错误RPC码": {
+        "decimal": "-32601",
+        "type": "int"
+      },
+      "错误码": {
+        "type": "text",
+        "value": "mcp.rpc_error"
+      }
+    },
+    "type": "map"
+  }
+}

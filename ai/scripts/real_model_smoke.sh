@@ -37,7 +37,7 @@ cat > "$TMP/consumer/marqdo.yaml" <<EOF
 project:
   name: ai-real-model-smoke
   version: 0.0.0
-  marqdo: ">=3.0.0-beta.1,<4.0.0"
+  marqdo: ">=3.1.1-beta.2,<4.0.0"
 dependencies:
   ai:
     path: ./deps/ai

@@ -1,0 +1,36 @@
+{
+  "schema": "marqdo.ai-test-case",
+  "schema_version": 1,
+  "name": "stream_text_happy",
+  "kind": "fixture",
+  "scenario": "stream_valid_text",
+  "entry": "tests/integration/stream_text.mq.md",
+  "function": "主流程",
+  "args": [
+    "端点=\"127.0.0.1:${PORT}\""
+  ],
+  "grants": [
+    "127.0.0.1"
+  ],
+  "allow_env": [],
+  "env": {},
+  "expected": {
+    "value": {
+      "ok": true,
+      "value": "你好",
+      "chunks": ["你", "好"]
+    },
+    "meta": {
+      "model": "fixture-stream",
+      "request_id": "chatcmpl-stream-1",
+      "finish": "stop"
+    }
+  },
+  "request_asserts": {
+    "count": 1,
+    "model": "fixture-model",
+    "body_fields": {
+      "stream": true
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "download",
+  "file": "download.mq.md",
+  "dep_alias": "http",
+  "kind": "loopback",
+  "requests": 3,
+  "grants": ["127.0.0.1"],
+  "allow_env": ["HTTP_TEST_PORT"],
+  "args": [
+    "--allow-read",
+    "target.bin",
+    "--allow-write",
+    "target.bin"
+  ],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "request_asserts": {
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/bin",
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/truncated",
+        "body": ""
+      },
+      {
+        "method": "GET",
+        "path": "/fail",
+        "body": ""
+      }
+    ]
+  },
+  "expected_terminal": {
+    "entries": {
+      "下载字节数": {
+        "decimal": "3",
+        "type": "int"
+      },
+      "下载状态": {
+        "decimal": "200",
+        "type": "int"
+      },
+      "初始字节": {
+        "items": [
+          {
+            "decimal": "0",
+            "type": "int"
+          },
+          {
+            "decimal": "255",
+            "type": "int"
+          },
+          {
+            "decimal": "128",
+            "type": "int"
+          }
+        ],
+        "type": "list"
+      },
+      "坏地址码": {
+        "type": "text",
+        "value": "http.invalid_url"
+      },
+      "坏选项码": {
+        "type": "text",
+        "value": "http.invalid_options"
+      },
+      "失败未损": {
+        "type": "bool",
+        "value": true
+      },
+      "截断未损": {
+        "type": "bool",
+        "value": true
+      },
+      "截断码": {
+        "type": "text",
+        "value": "http.truncated_body"
+      },
+      "服务状态": {
+        "decimal": "500",
+        "type": "int"
+      },
+      "服务码": {
+        "type": "text",
+        "value": "http.http_status"
+      }
+    },
+    "type": "map"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "storage",
+  "file": "storage.mq.md",
+  "dep_alias": "storage",
+  "args": [
+    "--allow-read", "bucket",
+    "--allow-read", "bucket/**",
+    "--allow-write", "bucket",
+    "--allow-write", "bucket/**"
+  ],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "删ok": {
+        "type": "bool",
+        "value": true
+      },
+      "删后码": {
+        "type": "text",
+        "value": "storage.not_found"
+      },
+      "写长": {
+        "decimal": "3",
+        "type": "int"
+      },
+      "缺失码": {
+        "type": "text",
+        "value": "storage.not_found"
+      },
+      "读回": {
+        "items": [
+          {
+            "decimal": "0",
+            "type": "int"
+          },
+          {
+            "decimal": "255",
+            "type": "int"
+          },
+          {
+            "decimal": "128",
+            "type": "int"
+          }
+        ],
+        "type": "list"
+      },
+      "越界码": {
+        "items": [
+          {
+            "type": "text",
+            "value": "storage.path_escape"
+          },
+          {
+            "type": "text",
+            "value": "storage.path_escape"
+          },
+          {
+            "type": "text",
+            "value": "storage.path_escape"
+          }
+        ],
+        "type": "list"
+      }
+    },
+    "type": "map"
+  }
+}

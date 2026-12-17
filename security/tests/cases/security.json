@@ -1,0 +1,52 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "security",
+  "file": "security.mq.md",
+  "dep_alias": "security",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "同租允许": {
+        "type": "bool",
+        "value": true
+      },
+      "匹配角色": {
+        "type": "text",
+        "value": "editor"
+      },
+      "坏策略码": {
+        "type": "text",
+        "value": "security.invalid_policy"
+      },
+      "直接允许": {
+        "type": "bool",
+        "value": true
+      },
+      "直接拒绝": {
+        "type": "bool",
+        "value": false
+      },
+      "空租码": {
+        "type": "text",
+        "value": "security.invalid_tenant"
+      },
+      "缺权允许": {
+        "type": "bool",
+        "value": false
+      },
+      "缺权原因": {
+        "type": "text",
+        "value": "permission_not_granted"
+      },
+      "跨租码": {
+        "type": "text",
+        "value": "security.cross_tenant_denied"
+      }
+    },
+    "type": "map"
+  }
+}

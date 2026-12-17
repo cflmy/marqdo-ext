@@ -1,0 +1,77 @@
+{
+  "schema": "marqdo.package-test-case",
+  "schema_version": 1,
+  "name": "math",
+  "file": "math.mq.md",
+  "dep_alias": "math",
+  "args": ["--mode", "pure"],
+  "stdin": "",
+  "env": {},
+  "expected_stdout": "",
+  "expected_terminal": {
+    "entries": {
+      "中位偶": {
+        "type": "float",
+        "value": 2.5
+      },
+      "中位奇": {
+        "type": "float",
+        "value": 5.0
+      },
+      "单总体方差": {
+        "type": "float",
+        "value": 0.0
+      },
+      "单样本码": {
+        "type": "text",
+        "value": "math.insufficient_samples"
+      },
+      "均值": {
+        "type": "float",
+        "value": 2.5
+      },
+      "坏界码": {
+        "type": "text",
+        "value": "math.invalid_bounds"
+      },
+      "夹紧": {
+        "items": [
+          {
+            "decimal": "0",
+            "type": "int"
+          },
+          {
+            "decimal": "5",
+            "type": "int"
+          },
+          {
+            "decimal": "10",
+            "type": "int"
+          }
+        ],
+        "type": "list"
+      },
+      "总体差准": {
+        "type": "bool",
+        "value": true
+      },
+      "总体方差": {
+        "type": "float",
+        "value": 1.25
+      },
+      "样本差准": {
+        "type": "bool",
+        "value": true
+      },
+      "空样本码": {
+        "type": "text",
+        "value": "math.empty_sample"
+      },
+      "负根码": {
+        "type": "text",
+        "value": "math.domain_error"
+      }
+    },
+    "type": "map"
+  }
+}
