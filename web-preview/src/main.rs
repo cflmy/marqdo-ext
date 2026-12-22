@@ -30,26 +30,30 @@ body[data-theme="dark"]{background:#151517;color:#e8e8ea}
 header{position:sticky;top:0;background:#fff8e1;color:#5b4500;border-bottom:1px solid #e0c56b;padding:.6rem 1rem;font-weight:600}
 body[data-theme="dark"] header{background:#3a2f00;color:#ffe08a;border-color:#6b5600}
 main{padding:1rem;max-width:1200px;margin:0 auto}
-.component{border:1px dashed #b9b9c0;border-radius:8px;padding:.75rem;margin:.5rem 0;background:rgba(255,255,255,.6)}
+.component{border:1px dashed #b9b9c0;border-radius:8px;padding:.75rem;margin:.5rem 0;background:rgba(255,255,255,.6);min-width:0;overflow-wrap:anywhere;word-break:break-word}
 body[data-theme="dark"] .component{background:rgba(255,255,255,.04);border-color:#4a4a52}
+.source{min-width:0;overflow-wrap:anywhere;word-break:break-word}
 .grid{display:grid;gap:.75rem}
 .content p,.content pre{margin:.4rem 0}
-.table-wrap{overflow-x:auto;margin:.5rem 0}
+.table-wrap{overflow-x:auto;margin:.5rem 0;max-width:100%}
 .semantic-table{width:100%;border-collapse:collapse;font-size:.95rem}
 .semantic-table th,.semantic-table td{border:1px solid #c5c5cc;padding:.35rem .55rem;text-align:left;vertical-align:top}
 .semantic-table th{background:#ededf2;font-weight:600}
 body[data-theme="dark"] .semantic-table th,body[data-theme="dark"] .semantic-table td{border-color:#4a4a52}
 body[data-theme="dark"] .semantic-table th{background:#25252c}
-pre{overflow:auto;background:#f0f0f4;padding:.6rem;border-radius:6px;max-height:24rem}
+pre{overflow:auto;background:#f0f0f4;padding:.6rem;border-radius:6px;max-height:24rem;max-width:100%}
 body[data-theme="dark"] pre{background:#232329}
 button{margin:.25rem .35rem .25rem 0;padding:.35rem .7rem;border-radius:6px;border:1px solid #888;background:#fff;cursor:pointer}
 body[data-theme="dark"] button{background:#2a2a31;color:#eee;border-color:#666}
 .badge{display:inline-block;font-size:.75rem;padding:.1rem .45rem;border-radius:999px;background:#ffe08a;color:#3a2f00;margin-right:.4rem}
-.summary{font-size:.8rem;color:#555;margin-top:2rem;border-top:1px solid #ccc;padding-top:.75rem}
+.summary{font-size:.8rem;color:#555;margin-top:2rem;border-top:1px solid #ccc;padding-top:.75rem;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.summary ul{padding-left:1.25rem}
 body[data-theme="dark"] .summary{color:#aaa;border-color:#444}
 .hidden{display:none}
-@media (max-width:768px){.grid{grid-template-columns:minmax(0,1fr) !important}}
 "#;
+
+const CSS_MEDIA: &str =
+    "@media (max-width:768px){.grid{grid-template-columns:minmax(0,1fr) !important}}\n";
 
 const SCRIPT: &str = r#"
 (function(){
@@ -444,10 +448,21 @@ fn slot_columns(definition: &ComponentDef, row: u32) -> String {
         .join(" ")
 }
 
+fn register_grid_class(grid_rules: &mut Vec<String>, columns: String) -> String {
+    if let Some(idx) = grid_rules.iter().position(|existing| existing == &columns) {
+        format!("grid-c{idx}")
+    } else {
+        let idx = grid_rules.len();
+        grid_rules.push(columns);
+        format!("grid-c{idx}")
+    }
+}
+
 fn render_instance(
     design: &Design,
     instance: &Instance,
     instance_by_id: &BTreeMap<String, &Instance>,
+    grid_rules: &mut Vec<String>,
     depth: usize,
 ) -> Result<String, String> {
     if depth > 40 {
@@ -486,15 +501,20 @@ fn render_instance(
     };
     for row in rows {
         let columns = slot_columns(definition, row);
-        out.push_str(&format!(
-            "<div class=\"grid\" style=\"grid-template-columns:{columns}\">\n"
-        ));
+        let grid_class = register_grid_class(grid_rules, columns);
+        out.push_str(&format!("<div class=\"grid {grid_class}\">\n"));
         for slot in definition.slots.iter().filter(|slot| slot.row == row) {
             let child_id = format!("{}/{}", instance.id, slot.slot);
             let child = instance_by_id
                 .get(&child_id)
                 .ok_or_else(|| format!("missing child instance {child_id}"))?;
-            out.push_str(&render_instance(design, child, instance_by_id, depth + 1)?);
+            out.push_str(&render_instance(
+                design,
+                child,
+                instance_by_id,
+                grid_rules,
+                depth + 1,
+            )?);
         }
         out.push_str("</div>\n");
     }
@@ -562,7 +582,8 @@ fn render(design: &Design, theme: &str) -> Result<String, String> {
     let root = instance_by_id
         .get("root")
         .ok_or_else(|| "design has no root instance".to_string())?;
-    let mut body = render_instance(design, root, &instance_by_id, 0)?;
+    let mut grid_rules = Vec::new();
+    let mut body = render_instance(design, root, &instance_by_id, &mut grid_rules, 0)?;
     let mut summary =
         String::from("<div class=\"summary\">\n<strong>本轮构建摘要</strong>\n<ul>\n");
     summary.push_str(&format!("<li>root: {}</li>\n", hex_escape(&design.root)));
@@ -575,13 +596,20 @@ fn render(design: &Design, theme: &str) -> Result<String, String> {
     }
     summary.push_str("</ul>\n<p>原型 / 模拟：不连接网络、不执行文档 @exec 业务函数、不代表生产站点。</p>\n</div>\n");
     body.push_str(&summary);
-    let style_hash = csp_hash(CSS);
+    let mut full_css = String::from(CSS);
+    for (idx, columns) in grid_rules.iter().enumerate() {
+        full_css.push_str(&format!(
+            ".grid-c{idx}{{grid-template-columns:{columns}}}\n"
+        ));
+    }
+    full_css.push_str(CSS_MEDIA);
+    let style_hash = csp_hash(&full_css);
     let script_hash = csp_hash(SCRIPT);
     let csp = format!(
         "default-src 'none'; style-src 'sha256-{style_hash}'; script-src 'sha256-{script_hash}'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
     );
     Ok(format!(
-        "<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta http-equiv=\"Content-Security-Policy\" content=\"{csp}\"><title>Marqdo Web 原型预览</title><style>{CSS}</style></head><body data-theme=\"{theme}\"><header>原型 / 模拟：本地离线预览，不连接网络，不代表生产站点</header><main>{body}</main><script>{SCRIPT}</script></body></html>\n"
+        "<!DOCTYPE html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><meta http-equiv=\"Content-Security-Policy\" content=\"{csp}\"><title>Marqdo Web 原型预览</title><style>{full_css}</style></head><body data-theme=\"{theme}\"><header>原型 / 模拟：本地离线预览，不连接网络，不代表生产站点</header><main>{body}</main><script>{SCRIPT}</script></body></html>\n"
     ))
 }
 
@@ -1163,5 +1191,99 @@ mod tests {
         assert!(html.contains("data-record-key=\"256GB\""));
         assert!(html.contains("itemprop=\"价格\""));
         assert!(html.contains("¥4499"));
+    }
+
+    #[test]
+    fn renders_grid_classes_without_inline_styles_and_valid_csp_hash() {
+        use marqdo_web_design::diagnostic::Span;
+        use marqdo_web_design::{ChildSlot, SourceRef};
+        let make_source = |path: &str, anchor: &str| SourceRef {
+            path: path.into(),
+            module_id: path.into(),
+            unit_id: anchor.into(),
+            unit_path: vec![anchor.into()],
+            anchor: anchor.into(),
+            source_digest: "abc".into(),
+            span: Span { start: 0, end: 1 },
+        };
+        let mut definitions = BTreeMap::new();
+        definitions.insert(
+            "root".to_string(),
+            ComponentDef {
+                key: "root".into(),
+                source: make_source("index.mq.md", "页"),
+                slots: vec![
+                    ChildSlot {
+                        row: 1,
+                        slot: "a".into(),
+                        target: "leaf".into(),
+                        width: Width::Fr(2),
+                        span: Span { start: 0, end: 1 },
+                    },
+                    ChildSlot {
+                        row: 1,
+                        slot: "b".into(),
+                        target: "leaf".into(),
+                        width: Width::Fr(1),
+                        span: Span { start: 0, end: 1 },
+                    },
+                ],
+                content: Vec::new(),
+                inputs: Vec::new(),
+                events: Vec::new(),
+                scenarios: Vec::new(),
+                interactions: Vec::new(),
+                dependencies: Vec::new(),
+                acceptance: None,
+            },
+        );
+        definitions.insert(
+            "leaf".to_string(),
+            ComponentDef {
+                key: "leaf".into(),
+                source: make_source("leaf.mq.md", "叶"),
+                slots: Vec::new(),
+                content: Vec::new(),
+                inputs: Vec::new(),
+                events: Vec::new(),
+                scenarios: Vec::new(),
+                interactions: Vec::new(),
+                dependencies: Vec::new(),
+                acceptance: None,
+            },
+        );
+        let design = Design {
+            root: "index.mq.md".into(),
+            root_dir: PathBuf::from("."),
+            definitions,
+            instances: vec![
+                Instance {
+                    id: "root".into(),
+                    definition: "root".into(),
+                },
+                Instance {
+                    id: "root/a".into(),
+                    definition: "leaf".into(),
+                },
+                Instance {
+                    id: "root/b".into(),
+                    definition: "leaf".into(),
+                },
+            ],
+            sources: Vec::new(),
+        };
+        let html = render(&design, "light").expect("render html");
+        assert!(
+            !html.contains(" style=\""),
+            "must not emit inline style attr"
+        );
+        assert!(html.contains("class=\"grid grid-c0\""));
+        assert!(html.contains(".grid-c0{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}"));
+        assert!(html.contains("overflow-wrap:anywhere"));
+        let style_start = html.find("<style>").unwrap() + "<style>".len();
+        let style_end = html[style_start..].find("</style>").unwrap() + style_start;
+        let css_body = &html[style_start..style_end];
+        let expected_hash = csp_hash(css_body);
+        assert!(html.contains(&format!("style-src 'sha256-{expected_hash}'")));
     }
 }
