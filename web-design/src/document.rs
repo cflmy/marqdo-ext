@@ -4,6 +4,7 @@
 //! canonical Markdown AST. No Markdown parser is implemented here; cell text is
 //! read from the analysis-provided source by UTF-8 byte span.
 
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::analysis::Module;
@@ -84,12 +85,26 @@ fn text_at(module: &Module, span: (usize, usize)) -> String {
         .to_string()
 }
 
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ContentCell {
+    pub text: String,
+    pub span: (usize, usize),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ContentTable {
+    pub headers: Vec<String>,
+    pub rows: Vec<Vec<ContentCell>>,
+    pub span: (usize, usize),
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ContentBlock {
     pub kind: String,
     pub text: String,
     pub span: (usize, usize),
     pub links: Vec<ContentLink>,
+    pub table: Option<ContentTable>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -97,6 +112,60 @@ pub struct ContentLink {
     pub text: String,
     pub url: String,
     pub span: (usize, usize),
+}
+
+fn extract_content_table(module: &Module, table_node: &Value) -> Option<ContentTable> {
+    let span = span_from(&table_node["span"])?;
+    let mut ast_rows = Vec::new();
+    if let Some(children) = table_node["children"].as_array() {
+        for child in children {
+            if child["kind"].as_str() == Some("table_row") {
+                ast_rows.push(child);
+            }
+        }
+    }
+    if ast_rows.len() < 2 {
+        return None;
+    }
+    let header_cells = ast_rows[0]["children"].as_array()?;
+    let headers: Vec<String> = header_cells
+        .iter()
+        .map(|cell| {
+            text_at(module, span_from(&cell["span"]).unwrap_or((0, 0)))
+                .trim()
+                .to_string()
+        })
+        .collect();
+    if headers.is_empty() || headers.iter().any(|h| h.is_empty()) {
+        return None;
+    }
+    let expected_cols = headers.len();
+    let mut rows = Vec::new();
+    for row in ast_rows.iter().skip(1) {
+        let raw_cells = row["children"].as_array()?;
+        if raw_cells.len() != expected_cols {
+            return None;
+        }
+        let cells = raw_cells
+            .iter()
+            .map(|cell| {
+                let cell_span = span_from(&cell["span"]).unwrap_or((0, 0));
+                ContentCell {
+                    text: text_at(module, cell_span).trim().to_string(),
+                    span: cell_span,
+                }
+            })
+            .collect();
+        rows.push(cells);
+    }
+    if rows.is_empty() {
+        return None;
+    }
+    Some(ContentTable {
+        headers,
+        rows,
+        span,
+    })
 }
 
 /// Safe projection of the analysis AST inside one source span.
@@ -143,11 +212,17 @@ pub fn content_blocks(module: &Module, span: (usize, usize)) -> Vec<ContentBlock
         if kind == "placeholder" {
             text = format!("[raw HTML as inert text] {text}");
         }
+        let table = if kind == "table" {
+            extract_content_table(module, child)
+        } else {
+            None
+        };
         blocks.push(ContentBlock {
             kind: kind.to_string(),
             text,
             span: (start, end),
             links,
+            table,
         });
     }
     blocks

@@ -42,9 +42,10 @@
 
 | 命令 | 语义 | 退出码 |
 | --- | --- | --- |
-| `marqdo web check ENTRY --unit ANCHOR [--root DIR]` | 静态检查并输出摘要与诊断；不执行文档 | 0 成功；1 设计/静态校验失败；2 参数/环境/工具协议/IO 失败 |
-| `marqdo web preview ENTRY --unit ANCHOR [--root DIR] --out DIR [--theme light\|dark]` | 生成可用本地浏览器打开的离线 `index.html` 与必要本地资源；不启动服务 | 同上 |
-| `marqdo web handoff ENTRY --unit ANCHOR [--root DIR] --out FILE` | 生成 Markdown 设计交付（源引用、职责、接口、依赖、验收）；不生成生产代码 | 同上 |
+| `marqdo web --version` / `-V` | 输出当前锁定版本（`marqdo-web-preview <semver>`） | 0 |
+| `marqdo web check ENTRY --unit ANCHOR [--root DIR] [--semantic-audit] [--query SPEC]... [--extractor ID] [--fail-on-loss] [--format text\|json] [--verify-artifact FILE] [--timing]` | 静态检查并输出摘要与诊断；可选执行 6 类提取器语义可恢复性审计或制品漂移校验；不执行文档 | 0 成功；1 设计/校验/语义损失/漂移失败；2 参数/环境/工具协议/IO 失败 |
+| `marqdo web preview ENTRY --unit ANCHOR [--root DIR] --out DIR [--theme light\|dark] [--emit-semantic] [--query SPEC]... [--max-bytes N] [--ablate FLAG]...` | 生成离线 `index.html`（语义化 `<table>`/`data-*`/Microdata）；可选同批产出 `semantic.md` 与 `semantic.json`；不启动服务 | 同上 |
+| `marqdo web handoff ENTRY --unit ANCHOR [--root DIR] --out FILE [--semantic-format handoff\|markdown\|json\|json-ld\|flat-json\|benchmark-json] [--query SPEC]... [--max-bytes N] [--ablate FLAG]... [--noise-level 0\|1\|2]` | 生成 Markdown 设计交付（默认）、强基线投影、语义保留投影或 E1 配对实验包；不生成生产代码 | 同上 |
 
 约定：
 

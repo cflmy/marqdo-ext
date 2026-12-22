@@ -12,6 +12,7 @@ pub mod analysis;
 pub mod diagnostic;
 pub mod document;
 pub mod extensions;
+pub mod semantic;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
@@ -23,7 +24,18 @@ use diagnostic::{Diagnostic, LoadError, Span};
 use document::{Cell, Link, Unit};
 
 pub use diagnostic::{LoadError as Error, Severity};
-pub use document::{ContentBlock, ContentLink};
+pub use document::{ContentBlock, ContentCell, ContentLink, ContentTable};
+pub use semantic::{
+    audit_recoverability, audit_report_json, audit_report_text, derive_default_queries,
+    export_experiment_bundle, extract_semantics, parse_ablation, parse_extractor, parse_query,
+    project_semantics, semantic_flat_json, semantic_html_fragment, semantic_json, semantic_json_ld,
+    semantic_markdown, verify_artifact_consistency, AblationConfig, AblationFlag, Applicability,
+    ArtifactDriftReport, AuditMetrics, CostMetrics, CounterfactualCase, ExperimentBundle,
+    ExperimentGroundTruth, ExperimentOptions, ExperimentVariant, ExtractorKind, ExtractorSummary,
+    LossKind, ProvenanceRef, RecoverabilityReport, SemanticComponent, SemanticEntity,
+    SemanticField, SemanticGraph, SemanticLossFinding, SemanticProjection, SemanticQuery,
+    SemanticRecord, SemanticScenarioState, SemanticScope, UnverifiableKind, UnverifiableRegion,
+};
 
 /// Explicit inputs; there is no implicit CLI or project discovery.
 #[derive(Debug, Clone)]
@@ -182,6 +194,8 @@ pub struct SourceIdentity {
     pub path: String,
     pub module_id: String,
     pub source_digest: String,
+    pub source_bytes: usize,
+    pub source_lines: usize,
 }
 
 #[derive(Debug, Clone)]
@@ -1192,6 +1206,8 @@ pub fn load(config: &LoadConfig) -> Result<Design, LoadError> {
             path: module.relative.clone(),
             module_id: module.module_id.clone(),
             source_digest: module.source_digest.clone(),
+            source_bytes: module.source.len(),
+            source_lines: module.source.lines().count(),
         })
         .collect::<Vec<_>>();
     sources.sort_by(|left, right| left.path.cmp(&right.path));

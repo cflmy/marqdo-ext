@@ -172,9 +172,9 @@ H2 直接 H3 子节使用以下保留标题。按可见文本精确匹配，区�
 
 | 命令 | 语义 |
 | --- | --- |
-| `marqdo web check ENTRY --unit ANCHOR [--root DIR]` | 静态检查，成功输出摘要及诊断；不执行文档 |
-| `marqdo web preview ENTRY --unit ANCHOR [--root DIR] --out DIR [--theme light\|dark]` | 生成可用本地浏览器打开的离线 `index.html` 和必要本地资源，不启动服务 |
-| `marqdo web handoff ENTRY --unit ANCHOR [--root DIR] --out FILE` | 生成 Markdown 设计交付（源引用、职责、接口、依赖及验收），无生产代码自动生成 |
+| `marqdo web check ENTRY --unit ANCHOR [--root DIR] [--semantic-audit] [--query SPEC]... [--extractor ID] [--fail-on-loss] [--format text\|json] [--verify-artifact FILE] [--timing]` | 静态检查，成功输出摘要及诊断；可选执行语义可恢复性反事实审计或制品漂移校验；不执行文档 |
+| `marqdo web preview ENTRY --unit ANCHOR [--root DIR] --out DIR [--theme light\|dark] [--emit-semantic] [--query SPEC]... [--max-bytes N] [--ablate FLAG]...` | 生成可用本地浏览器打开的离线 `index.html`（含语义化表格与 Microdata）与必要本地资源；可选同批产出 `semantic.md`/`semantic.json`；不启动服务 |
+| `marqdo web handoff ENTRY --unit ANCHOR [--root DIR] --out FILE [--semantic-format handoff\|markdown\|json\|json-ld\|flat-json\|benchmark-json] [--query SPEC]... [--max-bytes N] [--ablate FLAG]... [--noise-level 0\|1\|2]` | 生成 Markdown 设计交付（默认）、强基线投影、语义保留投影或 E1 配对实验包，无生产代码自动生成 |
 
 - 这三条子命令是唯一作者入口；不添加 `web serve`、`web deploy`、`web agent`、`web generate-react`。
 - 预览目录默认必须不存在；交付输出文件默认不得覆盖；拒绝写入源文件/项目锁/清单/符号链接目标。工具在同父目录创建私有临时 staging，校验后原子发布，不删除用户既有目录。
@@ -243,6 +243,10 @@ H2 直接 H3 子节使用以下保留标题。按可见文本精确匹配，区�
 - 交付摘要随源变化重新生成，不当作第二份手工维护权威。
 - **任务拆分流程**：先由人/外部 Agent 确认设计图和共享接口，再按组件职责划分。视觉包含边不是必须先后开发的依赖；非视觉依赖以及共享数据模型/事件合同必须先冻结或提供 mock。Handoff 报告依赖顺序、循环组与共享合同，但不自动分派任务、不启动 Agent、不声明所有叶子可并行；循环依赖组需要协调拆分或共同实现，不可伪装独立任务。
 - **设计漂移**：设计文档权威是职责/接口/行为意图；生产源码权威是视觉细节、实现、性能。设计改动发对应组件任务；生产改动若改变设计合同必须同步源设计和测试。验收通过生产 E2E、接口测试和必要人工视觉审查；禁止把原型测试 PASS 当生产测试 PASS。
+
+### 9.5 语义可恢复性检测与保留投影
+
+在不新增 CLI 核心语法、不新增子命令的前提下，`web-design` 与 `web-preview` 通过可选参数支持对规整 GFM 表格与有限状态场景的反事实语义损失检测、来源追踪与成本约束保留投影；raw HTML、代码围栏与自由散文显式标记为 `unverifiable`。架构决策见 [ADR-0001-semantic-recoverability.md](ADR-0001-semantic-recoverability.md)，完整数据模型、查询语法、诊断错误码与提取器定义见 [SEMANTIC-RECOVERABILITY.md](SEMANTIC-RECOVERABILITY.md)。外部真实网页 E0–E4 实证基准尚未执行，状态为 `UNVERIFIED`。
 
 ## 10. 诊断与错误
 

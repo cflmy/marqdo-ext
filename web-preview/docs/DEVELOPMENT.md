@@ -151,9 +151,9 @@ JSON 命令结果协议。退出码统一为：`0` 成功；`1` 设计/静态校
 
 | 命令 | Preview 负责 | Design 负责 | CLI（宿主）负责 |
 | --- | --- | --- | --- |
-| `web check ENTRY --unit ANCHOR [--root DIR]` | 解析三条参数与可选 `--root`；以 Design 配置调用 `load`；把诊断按稳定格式写 stderr、摘要写 stdout；返回对应退出码 | 真实 `check --emit`、Analysis 3 校验、设计模型、循环/可达性/限制诊断 | 发现 `tool.json`、分发 argv、按当前 `marqdo.cli-tool` 处理 |
-| `web preview ... --out DIR [--theme light\|dark]` | 主题枚举校验；调用 `load`；模型 → 静态投影；资产校验；CSP 计算；同父目录私有 staging 校验后原子发布；`--out` 默认不存在、不覆盖 | 同上，返回完整递归模型与直接输入摘要 | 同上 |
-| `web handoff ... --out FILE` | 校验 `--out`、调用 `handoff`、原子写文件、默认不覆盖；不发明交付格式 | 生成 Markdown 交付内容（源引用、职责、接口、依赖、验收） | 同上 |
+| `web check ENTRY --unit ANCHOR [--root DIR] [--semantic-audit] [--query SPEC]... [--extractor ID] [--fail-on-loss] [--format text\|json] [--verify-artifact FILE] [--timing]` | 解析参数；调用 `load` 与可选 `audit_recoverability`/`verify_artifact_consistency`；诊断写 stderr、报告写 stdout；按约定映射退出码 0/1/2 | 真实 `check --emit`、无版本 `marqdo.analysis` 校验、设计模型、语义图、6 类提取器反事实审计与漂移检测 | 发现 `tool.json`、分发 argv、按当前 `marqdo.cli-tool` 处理 |
+| `web preview ... --out DIR [--theme light\|dark] [--emit-semantic] [--query SPEC]... [--max-bytes N] [--ablate FLAG]...` | 主题枚举校验；调用 `load`；渲染语义化 HTML `<table>`/`data-*`/Microdata 离线页面；可选写出 `semantic.md`/`semantic.json`；CSP 计算与 staging 原子发布 | 同上，返回递归模型与可选 `SemanticProjection` | 同上 |
+| `web handoff ... --out FILE [--semantic-format handoff\|markdown\|json\|json-ld\|flat-json\|benchmark-json] [--query SPEC]... [--max-bytes N] [--ablate FLAG]... [--noise-level 0\|1\|2]` | 校验 `--out`、按格式调用 `handoff`/`project_semantics`/`export_experiment_bundle`、原子写文件、默认不覆盖 | 生成 Markdown 交付内容、强基线、受成本约束语义投影或 E1 配对实验包 | 同上 |
 
 行为约定：
 
